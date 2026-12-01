@@ -17,9 +17,9 @@ function AboutMe() {
             </p>
             <p>
               My work spans cloud infrastructure at AWS, medical voice AI at Kyron, enterprise
-              AI governance at a Fortune 50 technology organization, and an upcoming PM role
-              at Microsoft on Copilot and Agent Core. I gravitate toward problems where
-              technical depth and product judgment both matter.
+              AI governance at Disney, and an upcoming PM role at Microsoft on Copilot and
+              Agent Core. I gravitate toward problems where technical depth and product
+              judgment both matter.
             </p>
             <p>
               Outside of work, I teach robotics and AI to kids in Redmond through Robospark.

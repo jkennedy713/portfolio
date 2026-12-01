@@ -23,9 +23,7 @@ function Timeline() {
           >
             <h3 className="vertical-timeline-element-title">Product Manager Intern (Incoming)</h3>
             <h4 className="vertical-timeline-element-subtitle">Microsoft</h4>
-            <p>
-              Copilot and Agent Core · Redmond, WA
-            </p>
+            <p>Redmond, WA</p>
           </VerticalTimelineElement>
 
           <VerticalTimelineElement
@@ -37,10 +35,8 @@ function Timeline() {
             icon={<FontAwesomeIcon icon={faBriefcase} />}
           >
             <h3 className="vertical-timeline-element-title">Product Manager Intern</h3>
-            <h4 className="vertical-timeline-element-subtitle">Enterprise Technology · Citizen Development & AI</h4>
-            <p>
-              AI Governance, Full-Stack Development, PostgreSQL Migration, Power Platform, Cross-Functional Execution
-            </p>
+            <h4 className="vertical-timeline-element-subtitle">The Walt Disney Company</h4>
+            <p>Seattle, WA</p>
           </VerticalTimelineElement>
 
           <VerticalTimelineElement
@@ -53,9 +49,7 @@ function Timeline() {
           >
             <h3 className="vertical-timeline-element-title">AI Product Manager Intern</h3>
             <h4 className="vertical-timeline-element-subtitle">Kyron Medical</h4>
-            <p>
-              Medical AI Receptionist, Voice AI, Healthcare Compliance, Cross-Functional Execution, KPI Design
-            </p>
+            <p>Seattle, WA</p>
           </VerticalTimelineElement>
 
           <VerticalTimelineElement
@@ -68,9 +62,7 @@ function Timeline() {
           >
             <h3 className="vertical-timeline-element-title">Cloud Engineer Intern</h3>
             <h4 className="vertical-timeline-element-subtitle">Amazon Web Services (AWS)</h4>
-            <p>
-              Data in Transit & Storage, React Dashboard, Cognito Auth, MTTR Reduction, AWS Certifications
-            </p>
+            <p>Seattle, WA</p>
           </VerticalTimelineElement>
 
           <VerticalTimelineElement
@@ -81,9 +73,7 @@ function Timeline() {
           >
             <h3 className="vertical-timeline-element-title">Instructor</h3>
             <h4 className="vertical-timeline-element-subtitle">Robospark</h4>
-            <p>
-              AI & Robotics Education, Youth Programs, Redmond, WA
-            </p>
+            <p>Redmond, WA</p>
           </VerticalTimelineElement>
 
         </VerticalTimeline>

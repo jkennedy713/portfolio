@@ -14,7 +14,7 @@ function TabPanel({ children, value, index }: TabPanelProps) {
   );
 }
 
-// ─── Tab 1: Capstone Overview ───────────────────────────────────────────────
+// ─── Tab 1: Capstone Overview ────────────────────────────────────────────────
 
 function CapstoneOverview() {
   return (
@@ -33,17 +33,6 @@ function CapstoneOverview() {
         compliance teams a verifiable chain of custody for every approval decision.
       </p>
 
-      <div className="capstone-artifact">
-        <div className="artifact-label">Figure 1 — Four-Gate Approval Workflow</div>
-        <p>
-          A connector submission enters the intake queue, where duplicate detection prevents the same
-          connector from being submitted twice under an active review. It then advances sequentially
-          through the Product Gate, Engineering Gate, Security Gate, and Compliance Gate. Any gate
-          reviewer may reject the submission, which halts progression and records the rejection reason
-          in the audit log. Only a submission that clears all four gates reaches "Approved" status.
-        </p>
-      </div>
-
       <h3>Technology Stack</h3>
       <ul>
         <li><strong>Backend / Database:</strong> Supabase (PostgreSQL) with row-level security policies enforcing RBAC</li>
@@ -57,8 +46,7 @@ function CapstoneOverview() {
         <li>Connector intake form with real-time duplicate detection</li>
         <li>Four-gate sequential approval with role-restricted gate actions</li>
         <li>Full audit history: every status change, approval, rejection, and actor recorded</li>
-        <li>Archived connector name handling — previously approved connectors that were later archived
-            are surfaced during duplicate checks so reviewers can decide whether to merge or proceed</li>
+        <li>Archived connector name handling for duplicate resolution during intake</li>
         <li>Admin dashboard for monitoring all active submissions and their current gate</li>
       </ul>
 
@@ -71,7 +59,7 @@ function CapstoneOverview() {
       </p>
 
       <div className="capstone-artifact">
-        <div className="artifact-label">Figure 2 — Commit: fix(audit-display)</div>
+        <div className="artifact-label">Figure 1 — fix(audit-display) Commit</div>
         <p>
           A late-cycle fix addressed two edge cases discovered during testing: null actor values on
           system-generated audit events (which caused display errors in the history view) and connector
@@ -84,7 +72,7 @@ function CapstoneOverview() {
   );
 }
 
-// ─── Tab 2: User's Perspective ──────────────────────────────────────────────
+// ─── Tab 2: User's Perspective ───────────────────────────────────────────────
 
 function UsersPerspective() {
   return (
@@ -172,30 +160,28 @@ function DevelopersPerspective() {
         <p>
           The audit_events table stores connector_id, actor_id (nullable for system events), action,
           previous_status, new_status, comment, and created_at. The nullable actor field was a
-          deliberate design choice — system-generated events (such as automatic gate advancement)
-          have no human actor, and the schema reflects that rather than forcing a placeholder.
+          deliberate design choice — system-generated events have no human actor, and the schema
+          reflects that rather than forcing a placeholder.
         </p>
       </div>
 
       <h3>Connector Name Handling</h3>
       <p>
         Duplicate detection on intake runs a query against both active and archived connectors.
-        This distinction matters: an archived connector represents a previously approved integration
-        that was later decommissioned. If a new submission shares a name with an archived connector,
-        the system surfaces that history so the reviewer can decide whether to merge the new
-        submission into the archived record (treating it as a reactivation) or proceed as a fresh intake.
+        An archived connector represents a previously approved integration that was later decommissioned.
+        If a new submission shares a name with an archived connector, the system surfaces that history
+        so the reviewer can decide whether to merge the new submission into the archived record or
+        proceed as a fresh intake.
       </p>
 
       <div className="capstone-artifact">
         <div className="artifact-label">Figure 2 — fix(audit-display) Commit</div>
         <p>
           A bug discovered during E2E testing caused the audit history view to crash when an event's
-          actor_id was null (system events) or when a referenced connector had been archived (and its
-          name was no longer in the active connectors view). The fix joined the connectors table —
-          including archived rows — directly in the audit query, and added null-safe rendering in the
-          React component: <code>actor?.display_name ?? 'System'</code> and{' '}
-          <code>connector?.name ?? '[archived]'</code>. This was a case where the schema's
-          intentional nullable foreign key required matching null-safety throughout the read path.
+          actor_id was null or when a referenced connector had been archived. The fix joined the
+          connectors table — including archived rows — directly in the audit query, and added null-safe
+          rendering: <code>actor?.display_name ?? 'System'</code> and{' '}
+          <code>connector?.name ?? '[archived]'</code>.
         </p>
       </div>
 
@@ -205,34 +191,28 @@ function DevelopersPerspective() {
         display: rather than showing a flat list of approvals, the interface renders the four gates
         as a visual pipeline, making the current blocking gate immediately apparent. Gate actions
         (approve/reject) are only rendered for the authenticated user's assigned gate, enforced both
-        by the UI (to avoid confusion) and by RLS (to prevent bypass).
-      </p>
-      <p>
-        The submission form includes an inline duplicate-check that fires on name blur, before the
-        user submits. Surfacing this early — rather than as a post-submit error — reduces friction
-        and prevents wasted review cycles on a connector that is already in flight.
+        by the UI and by RLS to prevent bypass.
       </p>
 
       <h3>Testing & Quality</h3>
       <p>
         The Playwright E2E suite covers three flows: the happy path (submission through all four gate
-        approvals to final approval), the rejection flow (a gate rejection with comment verification),
-        and audit log verification (confirming that the correct events appear in the history after
-        each action). These tests run against a seeded test database with known users for each gate
-        role, so they are deterministic and do not depend on production data.
+        approvals), the rejection flow (a gate rejection with comment verification), and audit log
+        verification (confirming that the correct events appear after each action). These tests run
+        against a seeded test database with known users for each gate role, so they are deterministic
+        and do not depend on production data.
       </p>
       <p>
         Writing the E2E suite before the final integration work surfaced two bugs — the null actor
         crash and the archived name resolution — that unit tests had not caught because they tested
-        components in isolation. The integration tests exercised the full stack together and exposed
-        the gaps in the query layer. This experience reinforced the value of testing at the system
+        components in isolation. This experience reinforced the value of testing at the system
         boundary, not just at the component level.
       </p>
     </div>
   );
 }
 
-// ─── Tab 4: My Perspective ───────────────────────────────────────────────────
+// ─── Tab 4: My Perspective ────────────────────────────────────────────────────
 
 function MyPerspective() {
   return (
@@ -240,11 +220,10 @@ function MyPerspective() {
       <h3>Learning to Build for the System, Not Just the Feature</h3>
       <p>
         Before this project, most of my instinct as a developer was to solve the problem in front of
-        me and move on. I would implement the feature, write a test for it, and ship it. What this
-        capstone taught me — through the specific experience of designing a four-gate approval workflow
-        on top of a PostgreSQL database — is that the hardest part of building software is not the
-        feature itself. It is understanding how the feature lives inside a system of other features,
-        and what happens at the edges where they meet.
+        me and move on. What this capstone taught me — through the specific experience of designing a
+        four-gate approval workflow on top of a PostgreSQL database — is that the hardest part of
+        building software is not the feature itself. It is understanding how the feature lives inside
+        a system of other features, and what happens at the edges where they meet.
       </p>
       <p>
         The archived connector name bug is a small example of something I now see everywhere. When I
@@ -255,82 +234,76 @@ function MyPerspective() {
         but had never felt as directly as I did when my own UI crashed on my own schema.
       </p>
       <p>
-        I came away from this project with a new instinct: before I finalize any data model, I write
-        the queries I expect to run against it. Not the insert queries. The read queries, the join
-        queries, the edge-case queries. That discipline would have caught the null actor issue in
-        design rather than in testing.
+        I came away with a new instinct: before I finalize any data model, I write the queries I
+        expect to run against it. Not the insert queries. The read queries, the join queries, the
+        edge-case queries. That discipline would have caught the null actor issue in design rather
+        than in testing.
       </p>
 
       <h3>What Automated Testing Actually Costs</h3>
       <p>
-        I have written unit tests throughout my work. I have believed in them, used them, and argued
-        for them. What I had undervalued — until the Playwright suite on this project — was the cost
-        of writing tests that only test what is easy to test. Unit tests for components in isolation
-        gave me confidence in the components. They gave me no information about whether the components
-        worked together.
+        I have written unit tests throughout my work. What I had undervalued — until the Playwright
+        suite on this project — was the cost of writing tests that only test what is easy to test.
+        Unit tests for components in isolation gave me confidence in the components. They gave me no
+        information about whether the components worked together.
       </p>
       <p>
         The E2E suite was slower to write and slower to run. It required a seeded test database, role
         management, and careful sequencing of steps. But it was the E2E suite that caught the two most
         consequential bugs in the project, both of which were integration-layer failures invisible to
         any component-level test. I learned that the value of a test is proportional to how close it
-        gets to the actual user experience, and that I had been systematically underinvesting in that layer.
+        gets to the actual user experience.
       </p>
       <p>
-        More than the specific bugs, what I took from this experience is a framework for thinking
-        about where tests live and what they can and cannot see. I now think of my test suite as a
-        pyramid, and I am much more deliberate about whether a gap I am filling belongs at the unit
-        layer, the integration layer, or the end-to-end layer.
+        I now think of my test suite as a pyramid, and I am much more deliberate about whether a gap
+        I am filling belongs at the unit layer, the integration layer, or the end-to-end layer.
       </p>
 
       <h3>Governance as a Design Problem</h3>
       <p>
         This project was, at its core, about governance — about how organizations make decisions about
-        AI tools, and how to give that process structure without making it a bottleneck. That framing
-        was new for me. I am accustomed to thinking about software in terms of users and features.
-        This project asked me to think about software in terms of processes and accountability.
+        AI tools, and how to give that process structure without making it a bottleneck. The insight
+        that changed how I approached the design was realizing that the audit log is not a feature —
+        it is the product. Everything else in the system exists to generate the audit log faithfully.
       </p>
       <p>
-        The insight that changed how I approached the design was realizing that the audit log is not
-        a feature — it is the product. Everything else in the system exists to generate the audit log
-        faithfully. The approvals, the roles, the gate sequence — all of it only matters insofar as
-        it produces a trustworthy record that a compliance team can rely on. Once I saw it that way,
-        the design decisions got clearer. When I was uncertain whether to handle something in
-        application code or in the database, I asked: which approach produces a more trustworthy audit
-        record? The answer was almost always the database.
+        Once I saw it that way, the design decisions got clearer. When I was uncertain whether to
+        handle something in application code or in the database, I asked: which approach produces a
+        more trustworthy audit record? The answer was almost always the database.
+      </p>
+      <p>
+        I am accustomed to thinking about software in terms of users and features. This project asked
+        me to think about software in terms of processes and accountability. That shift is one I am
+        taking with me into every product role I step into next.
       </p>
 
       <h3>The Gap Between Working and Production-Ready</h3>
       <p>
-        I have shipped code I was proud of that later caused incidents. What I have been slow to fully
-        internalize — and what this project forced me to confront — is the gap between code that works
-        in my testing environment and code that is production-ready. The null actor crash is a
-        representative example. The feature worked for every test case I ran by hand. It failed on a
-        system-generated event I had not thought to test for, in a display path I had not thought to
-        test at all.
+        The null actor crash is representative. The feature worked for every test case I ran by hand.
+        It failed on a system-generated event I had not thought to test for, in a display path I had
+        not thought to test at all. Production-readiness is not about code quality in the abstract.
+        It is about coverage: having tested the paths that real users will take, including the ones
+        you did not design for.
       </p>
       <p>
-        Production-readiness is not about code quality in the abstract. It is about coverage: having
-        tested the paths that real users will take, including the ones you did not design for. The
-        Playwright suite helped me close that gap on this project. What I carry forward is the habit
-        of asking, before I consider something done: what happens to this feature when the data it
-        expects is missing, archived, null, or in a state I did not design for?
+        What I carry forward is the habit of asking, before I consider something done: what happens
+        to this feature when the data it expects is missing, archived, null, or in a state I did not
+        design for?
       </p>
 
       <h3>What This Project Tells Me About the Kind of Engineer I Want to Be</h3>
       <p>
-        I entered this capstone thinking of myself primarily as a builder — someone who takes
-        requirements and ships features. I am leaving it with a broader sense of what engineering
-        means. The features matter. The architecture matters more. The audit trail — the evidence that
-        the system did what it was supposed to do — matters most of all in the kind of enterprise
-        context this project represents.
+        I entered this capstone thinking of myself primarily as a builder. I am leaving it with a
+        broader sense of what engineering means. The features matter. The architecture matters more.
+        The audit trail — the evidence that the system did what it was supposed to do — matters most
+        of all in the kind of enterprise context this project represents.
       </p>
       <p>
         I want to be the kind of engineer who designs systems that are honest about their own state.
         Systems that know when data is missing and say so, rather than crashing. Systems that keep a
         record of what happened, so that when something goes wrong — and something always goes wrong
         — the evidence exists to understand it. This project gave me a concrete, small-scale experience
-        of what that looks like in practice. I am taking that with me.
+        of what that looks like in practice.
       </p>
     </div>
   );
@@ -376,7 +349,7 @@ function AnnotatedBibliography() {
 
       <div className="bib-entry">
         <p className="bib-ref">Meta Open Source. (2024). <em>React documentation.</em> https://react.dev</p>
-        <p className="bib-annotation">The primary reference for React patterns used throughout the frontend — specifically the hooks documentation (useState, useEffect) and the patterns for lifting state to control gate action visibility based on the authenticated user's role. The updated React docs (react.dev rather than the legacy site) were particularly useful for understanding the recommended approach to derived state and avoiding redundant state management.</p>
+        <p className="bib-annotation">The primary reference for React patterns used throughout the frontend — specifically the hooks documentation (useState, useEffect) and the patterns for lifting state to control gate action visibility based on the authenticated user's role. The updated React docs were particularly useful for understanding the recommended approach to derived state and avoiding redundant state management.</p>
       </div>
 
       <div className="bib-entry">
@@ -424,7 +397,7 @@ function AnnotatedBibliography() {
 
       <div className="bib-entry">
         <p className="bib-ref">Fowler, M. (2018). <em>Refactoring: Improving the design of existing code</em> (2nd ed.). Addison-Wesley Professional.</p>
-        <p className="bib-annotation">The refactoring patterns in this text influenced the approach to the fix(audit-display) patch. Rather than adding conditional logic to the existing display component, the fix moved the data resolution responsibility to the query layer — a refactoring that made the component simpler and the query more explicit. Fowler's principle of making implicit things explicit was directly applicable.</p>
+        <p className="bib-annotation">The refactoring patterns in this text influenced the approach to the fix(audit-display) patch. Rather than adding conditional logic to the existing display component, the fix moved the data resolution responsibility to the query layer. Fowler's principle of making implicit things explicit was directly applicable.</p>
       </div>
 
       <div className="bib-entry">
@@ -435,7 +408,7 @@ function AnnotatedBibliography() {
   );
 }
 
-// ─── Main Export ─────────────────────────────────────────────────────────────
+// ─── Main Export ──────────────────────────────────────────────────────────────
 
 export default function Capstone() {
   const [tab, setTab] = useState(0);

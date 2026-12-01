@@ -17,11 +17,10 @@ function Main() {
             <a href="https://substack.com/@jkenn05/posts" target="_blank" rel="noreferrer"><SubstackIcon/></a>
           </div>
           <h1>Jeffrey Kennedy</h1>
-          <p className="main-subtitle">Product Manager · Technical Program Manager · Engineer</p>
+          <p className="main-subtitle">Product Manager</p>
           <p className="main-bio">
-            Undergraduate at the University of Washington finishing my Computer Science degree.
-            Incoming PM Intern at Microsoft on Copilot and Agent Core.
-            Heading to Georgia Tech for a Master's in Data Science starting January 2027.
+            Incoming PM Intern at Microsoft · Copilot and Agent Core<br/>
+            UW Computer Science → Georgia Tech M.S. Data Science
           </p>
           <div className="mobile_social_icons">
             <a href="https://www.linkedin.com/in/jkenn05/" target="_blank" rel="noreferrer"><LinkedInIcon/></a>
