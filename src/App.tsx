@@ -1,5 +1,6 @@
 import React, {useState, useEffect} from "react";
 import {
+  Capstone,
   Main,
   Timeline,
   Expertise,
@@ -31,6 +32,7 @@ function App() {
     <div className={`main-container ${mode === 'dark' ? 'dark-mode' : 'light-mode'}`}>
         <Navigation parentToChild={{mode}} modeChange={handleModeChange}/>
         <FadeIn transitionDuration={700}>
+            <Capstone />
             <Main/>
             <Expertise/>
             <Timeline/>

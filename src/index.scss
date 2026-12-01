@@ -174,3 +174,112 @@ p, a, h1, h2, h3, h4, h5, label, button {
     }
   }
 }
+.capstone-section {
+  padding: 80px 0 60px;
+  min-height: 100vh;
+
+  .section-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 32px;
+    letter-spacing: 0.02em;
+  }
+
+  .capstone-tabs {
+    margin-bottom: 8px;
+  }
+
+  .prose {
+    line-height: 1.8;
+    font-size: 1rem;
+
+    h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 2rem 0 0.75rem;
+    }
+
+    h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    p {
+      margin-bottom: 1.2rem;
+    }
+
+    ul, ol {
+      padding-left: 1.5rem;
+      margin-bottom: 1.2rem;
+
+      li {
+        margin-bottom: 0.4rem;
+      }
+    }
+
+    .artifact-block {
+      background: rgba(255,255,255,0.05);
+      border-left: 3px solid #4f8ef7;
+      border-radius: 4px;
+      padding: 16px 20px;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+
+      .artifact-label {
+        font-weight: 600;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 8px;
+        color: #4f8ef7;
+      }
+    }
+
+    .bib-entry {
+      margin-bottom: 2rem;
+
+      .bib-ref {
+        font-style: italic;
+        margin-bottom: 0.4rem;
+      }
+
+      .bib-annotation {
+        font-size: 0.95rem;
+        color: rgba(255,255,255,0.75);
+        line-height: 1.7;
+      }
+    }
+
+    .bib-cluster {
+      margin-bottom: 0.6rem;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.7);
+      font-style: italic;
+    }
+  }
+}
+
+.light-mode {
+  .capstone-section {
+    .prose {
+      .bib-annotation {
+        color: rgba(0,0,0,0.65);
+      }
+
+      .bib-cluster {
+        color: rgba(0,0,0,0.6);
+      }
+
+      .artifact-block {
+        background: rgba(0,0,0,0.04);
+      }
+    }
+  }
+}
