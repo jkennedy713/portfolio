@@ -17,11 +17,7 @@ function Main() {
             <a href="https://substack.com/@jkenn05/posts" target="_blank" rel="noreferrer"><SubstackIcon/></a>
           </div>
           <h1>Jeffrey Kennedy</h1>
-          <p className="main-subtitle">Product Manager</p>
-          <p className="main-bio">
-            Incoming PM Intern at Microsoft · Copilot and Agent Core<br/>
-            UW Computer Science → Georgia Tech M.S. Data Science
-          </p>
+          <p className="main-bio">Product Manager · Incoming @ Microsoft</p>
           <div className="mobile_social_icons">
             <a href="https://www.linkedin.com/in/jkenn05/" target="_blank" rel="noreferrer"><LinkedInIcon/></a>
             <a href="https://substack.com/@jkenn05/posts" target="_blank" rel="noreferrer"><SubstackIcon/></a>
