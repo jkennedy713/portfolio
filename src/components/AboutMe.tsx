@@ -3,30 +3,37 @@ import aboutImage from '../assets/images/about-image.png';
 import '../assets/styles/AboutMe.scss';
 
 function AboutMe() {
-    return(
+  return(
     <div id="about">
-        <div className="items-container">
+      <div className="items-container">
         <h1>About Me</h1>
         <div className="about-me-content">
-            <div className="about-me-text">
+          <div className="about-me-text">
             <p>
-            I’m a Product Manager focused on complex problems where technical systems, real users, and meaningful constraints intersect. I work on AI products in healthcare and cloud environments, prioritizing clarity, judgment, and durable execution over surface-level polish.
+              I'm JJ — a product and technical program manager who builds AI products at the
+              intersection of engineering, governance, and scale. I'm an undergraduate at the
+              University of Washington finishing my Computer Science degree, and heading to
+              Georgia Tech for a Master's in Data Science starting January 2027.
             </p>
             <p>
-            My path into product management emerged from technical work where I bridged gaps between users, engineers, and data. I’m a Dean’s List student at University of Washington and 4X AWS Certified professional with a hands-on, outcome-driven approach.
+              My work spans cloud infrastructure at AWS, medical voice AI at Kyron, enterprise
+              AI governance at a Fortune 50 technology organization, and an upcoming PM role
+              at Microsoft on Copilot and Agent Core. I gravitate toward problems where
+              technical depth and product judgment both matter.
             </p>
             <p>
-            Outside of work, I write on Substack about product thinking and growth. I’m deeply interested in cybersecurity and policy, and spend my time riding my motorcycle, learning about cars, and photography.
+              Outside of work, I teach robotics and AI to kids in Redmond through Robospark.
+              I write about product thinking on Substack. I ride motorcycles, follow cars, and
+              do photography. Based in the Greater Seattle area.
             </p>
-            </div>
-            <div className="about-me-image">
-                <img src={aboutImage} alt="About me" />
-            </div>
+          </div>
+          <div className="about-me-image">
+            <img src={aboutImage} alt="About me" />
+          </div>
         </div>
-        </div>
+      </div>
     </div>
-    );
+  );
 }
 
 export default AboutMe;
-

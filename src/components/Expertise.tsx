@@ -6,74 +6,77 @@ import Chip from '@mui/material/Chip';
 import '../assets/styles/Expertise.scss';
 
 const labelsFirst = [
-    "Product Strategy",
-    "Roadmap",
-    "PRDs and Requirements",
-    "KPI Design",
-    "Cross-Functional Execution",
-  ];  
+  "Product Strategy",
+  "Roadmap Planning",
+  "PRDs & Requirements",
+  "KPI Design",
+  "Cross-Functional Execution",
+  "Voice AI & Conversational Design",
+];
 
-  const labelsSecond = [
-    "AWS",
-    "Serverless Architecture",
-    "Data Pipelines",
-    "Observability",
-    "CI/CD Automation",
-  ];  
+const labelsSecond = [
+  "AWS (SA Associate + ML Engineer)",
+  "React & TypeScript",
+  "PostgreSQL & Supabase",
+  "Power Platform",
+  "Playwright E2E",
+  "CI/CD",
+];
 
-  const labelsThird = [
-    "Model Evaluation",
-    "A/B Testing",
-    "LLMs",
-    "Prompt Engineering",
-    "Testing",
-  ];  
+const labelsThird = [
+  "AI Governance & RBAC",
+  "Prompt Engineering",
+  "LLMs & Agentic Workflows",
+  "Model Evaluation",
+  "A/B Testing",
+  "Responsible AI Policy",
+];
 
 function Expertise() {
-    return (
+  return (
     <div id="expertise">
-        <div className="skills-container">
-            <h1>Expertise</h1>
-            <div className="skills-grid">
-                <div className="skill">
-                    <FontAwesomeIcon icon={faProductHunt} size="3x"/>
-                    <h3>Product Management</h3>
-                    <p>I lead multiple AI products end to end, owning strategy, requirements, metrics, and execution across complex, regulated domains. Experience shipping Voice AI, analytics, and automation with measurable impact.</p>
-                    <div className="flex-chips">
-                        <span className="chip-title">Focus Areas:</span>
-                        {labelsFirst.map((label, index) => (
-                            <Chip key={index} className='chip' label={label} />
-                        ))}
-                    </div>
-                </div>
-
-                <div className="skill">
-                    <FontAwesomeIcon icon={faAws} size="3x"/>
-                    <h3>Cloud</h3>
-                    <p>I design and deliver cloud systems focused on reliability, speed, and operational outcomes. Background in data ingestion, incident intelligence, and automation across production environments. AWS SAA-C03.</p>
-                    <div className="flex-chips">
-                        <span className="chip-title">Focus Areas:</span>
-                        {labelsSecond.map((label, index) => (
-                            <Chip key={index} className='chip' label={label} />
-                        ))}
-                    </div>
-                </div>
-
-                <div className="skill">
-                    <FontAwesomeIcon icon={faPython} size="3x"/>
-                    <h3>Applied AI</h3>
-                    <p>I build and iterate on applied AI systems with emphasis on evaluation, adoption, and real-world performance. Experience deploying LLM-enabled workflows that support data-driven decisions. AWS MLA-C01.</p>
-                    <div className="flex-chips">
-                        <span className="chip-title">Focus Areas:</span>
-                        {labelsThird.map((label, index) => (
-                            <Chip key={index} className='chip' label={label} />
-                        ))}
-                    </div>
-                </div>
+      <div className="skills-container">
+        <h1>Expertise</h1>
+        <div className="skills-grid">
+          <div className="skill">
+            <FontAwesomeIcon icon={faProductHunt} size="3x"/>
+            <h3>Product Management</h3>
+            <p>Lead AI products end to end — from discovery through delivery — owning strategy, requirements, stakeholder alignment, and outcome metrics across engineering, design, and compliance teams.</p>
+            <div className="flex-chips">
+              <span className="chip-title">Focus Areas:</span>
+              {labelsFirst.map((label, index) => (
+                <Chip key={index} className='chip' label={label} />
+              ))}
             </div>
+          </div>
+
+          <div className="skill">
+            <FontAwesomeIcon icon={faAws} size="3x"/>
+            <h3>Cloud & Engineering</h3>
+            <p>Build and ship full-stack systems across cloud infrastructure, databases, and modern web. AWS-certified with hands-on experience spanning dashboards, APIs, auth, and end-to-end testing. AWS SAA-C03 · MLA-C01.</p>
+            <div className="flex-chips">
+              <span className="chip-title">Focus Areas:</span>
+              {labelsSecond.map((label, index) => (
+                <Chip key={index} className='chip' label={label} />
+              ))}
+            </div>
+          </div>
+
+          <div className="skill">
+            <FontAwesomeIcon icon={faPython} size="3x"/>
+            <h3>Applied AI</h3>
+            <p>Design and govern applied AI systems with emphasis on responsible deployment, audit trails, and real-world performance. Experienced in LLM product development, AI governance frameworks, and agentic workflows.</p>
+            <div className="flex-chips">
+              <span className="chip-title">Focus Areas:</span>
+              {labelsThird.map((label, index) => (
+                <Chip key={index} className='chip' label={label} />
+              ))}
+            </div>
+          </div>
         </div>
+      </div>
     </div>
-    );
+  );
 }
 
 export default Expertise;
