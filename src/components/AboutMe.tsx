@@ -16,9 +16,8 @@ function AboutMe() {
               Georgia Tech for a Master's in Data Science starting January 2027.
             </p>
             <p>
-              My work spans cloud infrastructure at AWS, medical voice AI at Kyron, enterprise
-              AI governance at Disney, and an upcoming PM role at Microsoft on Copilot and
-              Agent Core. I gravitate toward problems where technical depth and product
+              My work spans cloud infrastructure at AWS, medical voice AI at Kyron, and enterprise
+              AI governance at Disney. I gravitate toward problems where technical depth and product
               judgment both matter.
             </p>
             <p>
