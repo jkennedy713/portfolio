@@ -1,19 +1,23 @@
 {
   "files": {
-    "main.css": "/portfolio/static/css/main.b29ff9ab.css",
-    "main.js": "/portfolio/static/js/main.ca53909f.js",
+    "main.css": "/portfolio/static/css/main.6cd37649.css",
+    "main.js": "/portfolio/static/js/main.1744af04.js",
     "static/js/453.e7f01505.chunk.js": "/portfolio/static/js/453.e7f01505.chunk.js",
     "static/media/about-image.png": "/portfolio/static/media/about-image.b1c8c5212977fecb3437.png",
     "static/media/bg-light.png": "/portfolio/static/media/bg-light.bac0efb485244a522981.png",
     "static/media/bg-dark.png": "/portfolio/static/media/bg-dark.f420c6b8458af72de935.png",
+    "static/media/capstone-gates.jpg": "/portfolio/static/media/capstone-gates.6e18a203668722a5fa87.jpg",
     "static/media/Headshotcopy.png": "/portfolio/static/media/Headshotcopy.0558e8864968a12c2051.png",
+    "static/media/capstone-admin.jpg": "/portfolio/static/media/capstone-admin.045534704436df758328.jpg",
+    "static/media/capstone-dashboard.jpg": "/portfolio/static/media/capstone-dashboard.b721cf2114f41d0db00b.jpg",
+    "static/media/capstone-submit.jpg": "/portfolio/static/media/capstone-submit.a6ff9121d6e6c2f21a74.jpg",
     "index.html": "/portfolio/index.html",
-    "main.b29ff9ab.css.map": "/portfolio/static/css/main.b29ff9ab.css.map",
-    "main.ca53909f.js.map": "/portfolio/static/js/main.ca53909f.js.map",
+    "main.6cd37649.css.map": "/portfolio/static/css/main.6cd37649.css.map",
+    "main.1744af04.js.map": "/portfolio/static/js/main.1744af04.js.map",
     "453.e7f01505.chunk.js.map": "/portfolio/static/js/453.e7f01505.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.b29ff9ab.css",
-    "static/js/main.ca53909f.js"
+    "static/css/main.6cd37649.css",
+    "static/js/main.1744af04.js"
   ]
 }
