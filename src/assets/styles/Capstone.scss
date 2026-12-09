@@ -1,5 +1,16 @@
 // Capstone section — matches site's existing .items-container + dark palette
 
+// ── Sticky sub-tab bar ──────────────────────────────────────────────────────
+.capstone-tabs-sticky {
+  position: sticky;
+  top: 64px;
+  z-index: 10;
+  background-color: #0d1116;
+  margin: 0 -10% 0 -10%;
+  padding: 0 10%;
+}
+
+// ── Prose base ───────────────────────────────────────────────────────────────
 .capstone-prose {
   line-height: 1.8;
   font-size: 1rem;
@@ -47,7 +58,7 @@
     color: white;
   }
 
-  // Artifact figure blocks
+  // ── Artifact/figure blocks ─────────────────────────────────────────────────
   .capstone-artifact {
     background: rgba(80, 0, 202, 0.12);
     border-left: 3px solid #5000ca;
@@ -72,35 +83,104 @@
     }
   }
 
-  // Bibliography entries
+  // ── Code blocks ────────────────────────────────────────────────────────────
+  .capstone-code {
+    display: block;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    padding: 14px 16px;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: #d4c5ff;
+    white-space: pre;
+    overflow-x: auto;
+    margin: 0.5rem 0 0;
+  }
+
+  // ── Screenshot figures ─────────────────────────────────────────────────────
+  .capstone-screenshot {
+    margin: 1.75rem 0;
+
+    img {
+      width: 100%;
+      max-width: 820px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: block;
+    }
+
+    .screenshot-caption {
+      font-size: 0.82rem;
+      opacity: 0.6;
+      margin-top: 0.5rem;
+      margin-bottom: 0;
+      font-style: italic;
+    }
+  }
+
+  // ── Navigation cards (Capstone overview launcher) ──────────────────────────
+  .capstone-nav-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 2rem 0 1rem;
+
+    .capstone-nav-card {
+      background: rgba(80, 0, 202, 0.1);
+      border: 1px solid rgba(80, 0, 202, 0.3);
+      border-radius: 6px;
+      padding: 1rem 1.1rem;
+
+      strong {
+        display: block;
+        font-size: 0.9rem;
+        margin-bottom: 0.4rem;
+        color: #c4a0ff;
+      }
+
+      p {
+        font-size: 0.85rem;
+        opacity: 0.75;
+        margin-bottom: 0.6rem;
+        line-height: 1.5;
+      }
+
+      .capstone-nav-label {
+        font-size: 0.8rem;
+        color: #a07bff;
+        font-family: 'Courier Prime', monospace;
+      }
+    }
+  }
+
+  // ── Bibliography ───────────────────────────────────────────────────────────
   .bib-cluster {
     font-style: italic;
     opacity: 0.75;
-    margin-bottom: 1rem;
+    margin-bottom: 0.75rem;
     font-size: 0.95rem;
   }
 
   .bib-entry {
-    margin-bottom: 1.75rem;
+    margin-bottom: 0.6rem;
     padding-left: 1rem;
     border-left: 2px solid rgba(255, 255, 255, 0.1);
 
     .bib-ref {
-      margin-bottom: 0.4rem;
-      font-size: 0.95rem;
-    }
-
-    .bib-annotation {
-      opacity: 0.75;
-      font-size: 0.93rem;
-      line-height: 1.65;
       margin-bottom: 0;
+      font-size: 0.93rem;
+      opacity: 0.85;
     }
   }
 }
 
-// Light mode overrides
+// ── Light mode overrides ─────────────────────────────────────────────────────
 .light-mode {
+  .capstone-tabs-sticky {
+    background-color: #ffffff;
+  }
+
   .capstone-prose {
     h3, p, li, strong, em, code {
       color: #0d1116;
@@ -112,20 +192,57 @@
       .artifact-label {
         color: #5000ca;
       }
+
+      .capstone-code {
+        color: #3a0099;
+        background: rgba(80, 0, 202, 0.05);
+      }
+    }
+
+    .capstone-screenshot {
+      img {
+        border-color: rgba(0, 0, 0, 0.12);
+      }
+
+      .screenshot-caption {
+        color: #555;
+      }
+    }
+
+    .capstone-nav-cards .capstone-nav-card {
+      background: rgba(80, 0, 202, 0.05);
+      border-color: rgba(80, 0, 202, 0.2);
+
+      strong { color: #5000ca; }
+      .capstone-nav-label { color: #6020c8; }
     }
 
     .bib-entry {
       border-left-color: rgba(0, 0, 0, 0.15);
 
-      .bib-annotation {
+      .bib-ref {
         color: #333;
       }
     }
   }
 }
 
+// ── Responsive ───────────────────────────────────────────────────────────────
 @media screen and (max-width: 768px) {
+  .capstone-tabs-sticky {
+    margin: 0 -5% 0 -5%;
+    padding: 0 5%;
+  }
+
   .capstone-prose {
     font-size: 0.95rem;
+
+    .capstone-nav-cards {
+      grid-template-columns: 1fr;
+    }
+
+    .capstone-code {
+      font-size: 0.75rem;
+    }
   }
 }
