@@ -30,7 +30,7 @@ function Education() {
             <div className="education-details">
               <h3>Georgia Institute of Technology</h3>
               <h4>Data Science</h4>
-              <p>Jan 2027 – May 2028 (Expected)</p>
+              <p>2027 – 2028 (Expected)</p>
               <p><strong>Tracks:</strong> Business & Computational Data</p>
             </div>
           </div>
