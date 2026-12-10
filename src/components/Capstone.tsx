@@ -38,24 +38,24 @@ const HASH_TO_TAB: Record<string, number> = {
 function CapstoneOverview({ navigateTo }: { navigateTo: (n: number) => void }) {
   return (
     <div className="capstone-prose">
-      <h3>Claude Connector Tracker</h3>
+      <h3>AI Governance Tracker</h3>
       <p>
-        Claude Connector Tracker is a full-stack governance tool built for enterprise teams that need
+        AI Governance Tracker is a full-stack governance tool built for enterprise teams that need
         a structured, auditable process for evaluating AI connector integrations before they reach
         production. The core problem it solves: without a defined process, connector requests get
         managed in email chains and spreadsheets, with no accountability trail and no consistent gate
         for security or compliance review.
       </p>
       <p>
-        The tool replaces that ad-hoc process with a four-gate approval workflow — Product/Engineering,
-        Security+GIS, and Legal — backed by role-based access control and an append-only audit log.
+        The tool replaces that ad-hoc process with a four-gate approval workflow (Product/Engineering,
+        Security+GIS, and Legal), backed by role-based access control and an append-only audit log.
         Every decision is recorded automatically and is queryable by compliance teams at any time.
       </p>
 
       <div className="capstone-screenshot">
         <img
           src={dashboardImg}
-          alt="Claude Connector Tracker main dashboard showing connector status counts (69 total, 12 in progress, 15 approved, 17 awaiting review, 0 rejected) and a most-requested integrations list including Service Now, Power BI, GitLab, RunScope, and MicroStrategy"
+          alt="AI Governance Tracker main dashboard showing connector status counts (69 total, 12 in progress, 15 approved, 17 awaiting review, 0 rejected) and a most-requested integrations list including Service Now, Power BI, GitLab, RunScope, and MicroStrategy"
         />
         <p className="screenshot-caption">Dashboard showing live connector status counts and the most-requested integrations</p>
       </div>
@@ -112,7 +112,7 @@ function UsersPerspective() {
       <nav className="capstone-toc" aria-label="Page contents">
         <strong className="toc-title">Contents</strong>
         <ol className="toc-list">
-          <li><a href="#up-role-based-views">Role-Based Views</a></li>
+          <li><a href="#up-role-based-views">Who This Is For</a></li>
           <li><a href="#up-what-you-get">What You Get</a></li>
           <li><a href="#up-submitting">Submitting a Connector Request</a></li>
           <li><a href="#up-tracking">Tracking Progress Through the Gates</a></li>
@@ -120,39 +120,56 @@ function UsersPerspective() {
         </ol>
       </nav>
 
-      <h3 id="up-role-based-views">Role-Based Views</h3>
+      <h3 id="up-role-based-views">Who This Is For</h3>
       <p>
-        Claude Connector Tracker serves three distinct roles — <strong>submitters</strong> who request
-        new integrations, <strong>gate reviewers</strong> who evaluate each request at their assigned
-        approval stage, and <strong>admins</strong> who oversee the full workflow. What you see and
-        can do in the tool depends on which role you hold.
+        Before the AI Governance Tracker existed, connector requests lived in email threads and
+        shared spreadsheets. If you submitted a request, you had no way to know whether it was
+        being reviewed, stalled at a gate, or quietly dropped. If you were a reviewer, you had no
+        single place to see what was waiting for you. If you were an admin, you had no audit trail
+        to show compliance teams.
+      </p>
+      <p>
+        The tool is built around three roles, each with a distinct job to get done:
       </p>
       <ul>
-        <li>As a <strong>submitter</strong>, you can view your own connector requests and track their current gate status.</li>
-        <li>As a <strong>gate reviewer</strong> (for example, a security engineer assigned to the Security+GIS gate), you can see only the submissions waiting for your review and approve or reject each one with a required comment.</li>
-        <li>As an <strong>admin</strong>, you can see all active submissions across every gate, view workflow metrics, filter by attention flags, and pull the full audit history for any connector.</li>
+        <li>
+          As a <strong>submitter</strong>, you need to know where your request stands without
+          chasing anyone. You can submit a connector request, track its current gate status in real
+          time, and see exactly who took action and when.
+        </li>
+        <li>
+          As a <strong>gate reviewer</strong> (for example, a security engineer assigned to the
+          Security+GIS gate), you need to act only on the submissions that are yours to review.
+          You see only the connectors waiting at your gate, and every approve or reject action you
+          take requires a comment that goes into the permanent record.
+        </li>
+        <li>
+          As an <strong>admin</strong>, you need a complete, real-time view of the whole workflow.
+          You can see all active submissions across every gate, filter by attention flags, monitor
+          which gates are creating bottlenecks, and pull the full audit history for any connector
+          at any time.
+        </li>
       </ul>
 
       <h3 id="up-what-you-get">What You Get</h3>
       <ul>
-        <li>Live gate status for every connector — no more emailing to find out where a request stands</li>
+        <li>Live gate status for every connector: no more emailing to find out where a request stands</li>
         <li>A permanent, queryable audit trail for every decision: who acted, when, and why</li>
-        <li>Duplicate detection so you never accidentally re-submit a connector that's already under review</li>
-        <li>Role-scoped views that surface exactly the actions your role can take — nothing more, nothing less</li>
+        <li>Duplicate detection so you never accidentally re-submit a connector that is already under review</li>
+        <li>Role-scoped views that surface exactly the actions your role can take, nothing more and nothing less</li>
         <li>CSV export for compliance reporting, available to admins at any time</li>
       </ul>
 
       <h3 id="up-submitting">Submitting a Connector Request</h3>
       <p>
-        As a product manager who needs to integrate a new AI-powered analytics service into your
-        company's data platform, open the Claude Connector Tracker and click <strong>Request a
+        To request a new integration, open the AI Governance Tracker and click <strong>Request a
         Connector</strong>. Fill in the connector's name and a business justification, then submit.
       </p>
       <p>
         Before the request goes through, the system checks whether this connector has been submitted
-        before. If it has — even under a previous submission — you see a warning so you can decide
+        before. If it has, even under a previous submission, you see a warning so you can decide
         whether to proceed. If the same connector was once approved and later removed from production,
-        the tool surfaces that history so you're not starting a duplicate request without knowing it.
+        the tool surfaces that history so you are not starting a duplicate request without knowing it.
       </p>
 
       <div className="capstone-screenshot">
@@ -160,26 +177,26 @@ function UsersPerspective() {
           src={submitImg}
           alt="Request a Connector modal dialog with fields for connector name and business justification, plus a Submit button"
         />
-        <p className="screenshot-caption">The connector request form — name and business justification are required before submission</p>
+        <p className="screenshot-caption">The connector request form: name and business justification are required before submission</p>
       </div>
 
       <h3 id="up-tracking">Tracking Progress Through the Gates</h3>
       <p>
         You can follow your request as it moves through each stage of the approval process. The status
-        view shows the current gate — Product/Engineering, Security+GIS, or Legal — and whether it is
+        view shows the current gate (Product/Engineering, Security+GIS, or Legal) and whether it is
         waiting for review, approved, or rejected. You do not need to email anyone to find out what is
         happening; the status is live.
       </p>
       <p>
         If a reviewer at any gate rejects the request, you receive that feedback immediately. The
         rejection reason is recorded in the audit log, and you can see exactly who made the decision
-        and when. To resubmit after addressing the concern, start a new request — the rejected one
+        and when. To resubmit after addressing the concern, start a new request; the rejected one
         stays in the record as-is, keeping the audit trail intact.
       </p>
 
       <h3 id="up-audit-trail">The Audit Trail</h3>
       <p>
-        Every action in the system is recorded automatically — you never have to remember to log
+        Every action in the system is recorded automatically; you never have to remember to log
         anything. When your compliance team needs to demonstrate that a connector was properly
         reviewed before going live, pull the full history: who submitted it, which reviewers approved
         each gate, what comments they left, and the exact timestamps. That record exists whether the
@@ -187,7 +204,7 @@ function UsersPerspective() {
       </p>
       <p>
         The result is a governance process that feels less like bureaucracy and more like a system
-        working alongside you — one that keeps everyone informed, keeps decisions accountable, and
+        working alongside you: one that keeps everyone informed, keeps decisions accountable, and
         removes the guesswork about where any connector stands at any given moment.
       </p>
     </div>
@@ -198,9 +215,9 @@ function UsersPerspective() {
 
 const DEV_TOC = [
   { id: 'dp-architecture', label: 'Architecture: Why the Database Enforces Authorization' },
-  { id: 'dp-data-model', label: 'Data Model' },
+  { id: 'dp-data-model', label: 'Data Model: Designing for the Queries Users Will Actually Run' },
   { id: 'dp-admin-view', label: 'Admin View: Monitoring Gate Health' },
-  { id: 'dp-gate-tracking-table', label: 'Gate Tracking Table' },
+  { id: 'dp-gate-tracking-table', label: 'Gate Tracking Table: Role-Restricted Actions' },
   { id: 'dp-audit-display-bug', label: 'Fixing a Null-Actor Crash in the Audit Display' },
   { id: 'dp-e2e-testing', label: 'End-to-End Testing with Playwright' },
   { id: 'dp-conclusion', label: 'Conclusion and Next Steps' },
@@ -232,40 +249,57 @@ function DevelopersPerspective() {
 
       <h3 id="dp-architecture">Architecture: Why the Database Enforces Authorization</h3>
       <p>
-        The application is built on Supabase with PostgreSQL as the backing store. The key
-        architectural decision was to push role-based access control (RBAC) enforcement into the
-        database via row-level security (RLS) policies rather than handling it in application
-        middleware. Every query runs against the database with the authenticated user's JWT, and RLS
-        policies determine what rows that user can read or write. Authorization cannot be bypassed
-        by a client-side change — the database refuses the query outright.
+        Every technical decision in this project was also a product decision. The most consequential
+        one was choosing where to enforce role-based access control. I had two options: handle it in
+        the React application layer (check the user's role in component logic and conditionally render
+        gate actions) or push it into the database via PostgreSQL row-level security. I chose the
+        database, and the trade-off was deliberate.
       </p>
       <p>
-        This matters for a governance tool because the trust model is different from a typical
-        application. The audit log has to be accurate even if the frontend is compromised. If
-        authorization lived only in the React layer, a motivated reviewer could modify their browser
-        state and approve a gate that isn't theirs. With RLS, that attempt never reaches the data.
+        Application-layer authorization is easy to bypass. A determined reviewer could modify their
+        browser state, circumvent the React conditional, and submit an approval for a gate that is
+        not theirs. With RLS, the database refuses that write outright: the policy checks the
+        authenticated JWT claim, not the client's self-reported role. For a governance tool whose
+        entire value proposition is a trustworthy audit trail, the trust model had to be
+        database-enforced. A front-end that can be circumvented is not a governance tool; it is a
+        suggestion box.
+      </p>
+      <p>
+        I did not start there. Early in the project I was handling authorization in middleware,
+        which felt simpler. What changed my mind was asking what I would need to tell a compliance
+        team if someone questioned whether a gate had been properly reviewed. If authorization lived
+        in the app layer, the honest answer was "we tried to prevent it." With RLS, the answer is
+        "the database prevented it and here is the audit event." That difference matters.
       </p>
 
-      <h3 id="dp-data-model">Data Model</h3>
+      <h3 id="dp-data-model">Data Model: Designing for the Queries Users Will Actually Run</h3>
       <p>
         The core schema centers on three tables. <code>connectors</code> holds the submission record
-        — name, description, submitter, and overall status. <code>gate_reviews</code> has one row per
-        gate per connector, tracking status (pending / approved / rejected), the assigned reviewer,
-        and their comment. <code>audit_events</code> is append-only: every state transition writes a
-        new row with connector_id, actor_id (nullable for system events), action, previous_status,
-        new_status, comment, and created_at.
+        (name, description, submitter, and overall status). <code>gate_reviews</code> has one row
+        per gate per connector, tracking status (pending, approved, or rejected), the assigned
+        reviewer, and their comment. <code>audit_events</code> is append-only: every state transition
+        writes a new row with connector_id, actor_id (nullable for system events), action,
+        previous_status, new_status, comment, and created_at.
+      </p>
+      <p>
+        The early draft schema flattened all gate state into a single row per connector. That design
+        felt simpler, until I modeled the query I would need to run to show gate-by-gate history.
+        There was no clean way to express "gate 1 was approved by person A, gate 2 was rejected by
+        person B, gate 2 was later approved by person C" in a single row. The final design separates
+        gate state (gate_reviews) from event history (audit_events), which makes both queries
+        straightforward and keeps the audit log honest even if gate_reviews rows are updated.
       </p>
       <p>
         A database constraint on <code>gate_reviews</code> enforces sequential gating: a connector
         cannot have gate N+1 acted on until gate N has an approved row. This invariant lives in the
-        database, not in application code — which means no client-side workaround can skip a gate.
+        database, not in application code, which means no client-side workaround can skip a gate.
       </p>
       <p>
         The nullable <code>actor_id</code> on audit_events was a deliberate design choice. Some audit
         events are system-generated (for example, when a connector is automatically flagged as
         awaiting triage after submission). Those events have no human actor. Rather than force a
         placeholder user or leave the column ambiguously empty, the schema makes nullability
-        explicit — and the UI renders those rows as <em>System</em> rather than crashing.
+        explicit, and the UI renders those rows as <em>System</em> rather than crashing.
       </p>
 
       <div className="capstone-artifact">
@@ -296,7 +330,7 @@ CREATE TABLE gate_reviews (
       </div>
 
       <div className="capstone-artifact">
-        <div className="artifact-label">Figure 1 — audit_events schema</div>
+        <div className="artifact-label">Figure 1 — audit_events schema: append-only event record with nullable actor</div>
         <pre className="capstone-code">{`CREATE TABLE audit_events (
   id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   connector_id uuid REFERENCES connectors(id) ON DELETE CASCADE,
@@ -311,11 +345,12 @@ CREATE TABLE gate_reviews (
 
       <h3 id="dp-admin-view">Admin View: Monitoring Gate Health</h3>
       <p>
-        The Approvals &amp; Audits dashboard gives admins a real-time view of workflow health. The
-        Overview tab surfaces workflow metrics (total connectors, pending triage, approved) and a
-        "Needs Attention" panel that groups connectors by failure mode: awaiting triage, missing
-        gate assignment, missing evidence, security pending, and legal pending. Admins can filter
-        the full connector table by any gate status combination.
+        The Approvals and Audits dashboard gives admins a real-time view of workflow health. The
+        trade-off in designing this view was between comprehensiveness and actionability: a table
+        showing all connectors is comprehensive but requires the admin to scan for problems. The
+        "Needs Attention" panel inverts that: it groups connectors by failure mode (awaiting triage,
+        missing gate assignment, missing evidence, security pending, legal pending) so admins can
+        act on the highest-priority items first.
       </p>
 
       <div className="capstone-screenshot">
@@ -326,13 +361,14 @@ CREATE TABLE gate_reviews (
         <p className="screenshot-caption">Admin overview: workflow metrics and the Needs Attention panel surfacing connectors blocked at each gate</p>
       </div>
 
-      <h3 id="dp-gate-tracking-table">Gate Tracking Table</h3>
+      <h3 id="dp-gate-tracking-table">Gate Tracking Table: Role-Restricted Actions</h3>
       <p>
         The Connector Approvals table shows every connector alongside its status at each gate.
         Reviewers see only their assigned gate's action column; the other gates render as read-only
         status text. This is enforced both in the UI (gate action buttons are conditionally rendered
         based on the authenticated user's role) and by RLS (the write policy on gate_reviews
-        checks that the actor's role matches the gate being updated).
+        checks that the actor's role matches the gate being updated). The double enforcement is
+        intentional: the UI prevents confusion; the database prevents circumvention.
       </p>
 
       <div className="capstone-screenshot">
@@ -340,7 +376,7 @@ CREATE TABLE gate_reviews (
           src={gatesImg}
           alt="Connector approvals table listing connectors by name with columns showing Product/Engineering, Security+GIS, and Legal gate statuses as colored status badges"
         />
-        <p className="screenshot-caption">The gate tracking table — each connector shows its current status at every approval gate</p>
+        <p className="screenshot-caption">The gate tracking table: each connector shows its current status at every approval gate</p>
       </div>
 
       <h3 id="dp-audit-display-bug">Fixing a Null-Actor Crash in the Audit Display</h3>
@@ -355,11 +391,18 @@ CREATE TABLE gate_reviews (
         null-safe rendering was added in the display component:{' '}
         <code>actor?.display_name ?? 'System'</code> and <code>connector?.name ?? '[archived]'</code>.
         The fix moved data-resolution responsibility to the query layer rather than patching the
-        display component with conditional logic — a cleaner separation of concerns.
+        display component with conditional logic, a cleaner separation of concerns.
+      </p>
+      <p>
+        This bug is also the clearest example of a lesson that runs through the whole project:
+        I designed the audit log as a record of events, not as a query I would have to run six months
+        later when some of that data had changed state. The null actor and the archived connector were
+        both cases I had not modeled before writing the schema. Writing the queries first would have
+        surfaced both.
       </p>
 
       <div className="capstone-artifact">
-        <div className="artifact-label">Figure 2 — null-safe audit query: before and after</div>
+        <div className="artifact-label">Figure 2 — null-safe audit query: before and after the archived-connector fix</div>
         <pre className="capstone-code">{`-- Before: audit query joined only active connectors
 SELECT ae.*, u.display_name as actor_name
 FROM audit_events ae
@@ -392,33 +435,50 @@ WHERE ae.connector_id = $1;`}</pre>
       </p>
       <p>
         Writing the E2E suite before final integration surfaced the two most consequential bugs in
-        the project — the null actor crash and the archived connector name failure — both of which
+        the project (the null actor crash and the archived connector name failure), both of which
         were integration-layer failures invisible to component-level unit tests. The E2E layer is
         where system-boundary bugs actually live.
       </p>
 
       <h3 id="dp-conclusion">Conclusion and Next Steps</h3>
       <p>
-        Building Claude Connector Tracker end-to-end solidified a few technical convictions I carry
-        forward: authorization belongs in the database, not the application layer; audit trails are
-        most trustworthy when they are append-only and schema-enforced; and E2E tests are the only
-        layer that catches integration-boundary failures. These are not abstract principles — they
-        are lessons from bugs I actually shipped and had to fix.
+        Building the AI Governance Tracker end-to-end solidified a few technical convictions I carry
+        forward: authorization belongs in the database; audit trails are most trustworthy when they
+        are append-only and schema-enforced; and E2E tests are the only layer that catches
+        integration-boundary failures. These are not abstract principles; they are lessons from bugs
+        I actually shipped and had to fix.
       </p>
       <p>
-        If I were to extend this project, the first addition would be a notifications layer: email
-        or Slack alerts when a connector enters a gate that requires the reviewer's attention. Right
-        now, reviewers have to check the dashboard manually. Second, I would add a time-to-decision
-        metric per gate so admins can identify where the workflow stalls. Third, the current RLS
-        policies use static role strings stored in JWT claims; a more sophisticated implementation
-        would use a roles table with per-connector assignments, enabling finer-grained delegation
-        without issuing new tokens.
+        As a product roadmap, the next layer would address three user problems the current build
+        does not solve:
       </p>
+      <ol>
+        <li>
+          <strong>Notifications.</strong> Submitters currently have no way to know when their
+          request moves to a new gate without manually checking the dashboard. The user problem is
+          that awareness depends on the submitter remembering to look. I would add email or Slack
+          alerts triggered on gate transitions, and measure success by time-to-submitter-awareness
+          per gate change.
+        </li>
+        <li>
+          <strong>Time-to-decision metrics per gate.</strong> Admins can see which connectors are
+          blocked but cannot see which gate is the systemic bottleneck. I would add p50 and p95
+          cycle time per gate, surfaced in the admin overview, so workflow owners can direct
+          reviewer capacity to where the queue actually stalls.
+        </li>
+        <li>
+          <strong>Per-connector delegation.</strong> The current static-role model means a gate
+          reviewer who is out of office has no way to delegate their queue without a JWT change.
+          I would add a per-connector assignment table that lets admins reassign a specific gate
+          review without changing the reviewer's global role, and measure success by the count of
+          requests unblocked per period without admin token changes.
+        </li>
+      </ol>
       <p>
         The architecture as built is production-viable but deliberately scoped. The decisions that
-        would change first at scale — static roles, manual review polling, no SLA tracking — are
-        the natural next layer to build on top of a foundation that is already auditable and
-        access-controlled by design.
+        would change first at scale (static roles, manual review polling, no SLA tracking) are the
+        natural next layer to build on a foundation that is already auditable and access-controlled
+        by design.
       </p>
     </div>
   );
@@ -433,113 +493,160 @@ function MyPerspective() {
       <nav className="capstone-toc" aria-label="Page contents">
         <strong className="toc-title">Contents</strong>
         <ol className="toc-list">
-          <li><a href="#mp-working-solo">Working Solo Under a Real Deadline</a></li>
-          <li><a href="#mp-data-queries">Learning to Design Data for the Queries You'll Actually Run</a></li>
-          <li><a href="#mp-testing">What Automated Testing Actually Costs</a></li>
-          <li><a href="#mp-governance">Governance as a Design Problem</a></li>
-          <li><a href="#mp-production-ready">The Gap Between Working and Production-Ready</a></li>
-          <li><a href="#mp-looking-back">What This Project Tells Me About the Kind of Engineer I Want to Be</a></li>
+          <li><a href="#mp-working-solo">Owning the Product End to End, Alone</a></li>
+          <li><a href="#mp-data-queries">Turning User Questions into Requirements</a></li>
+          <li><a href="#mp-testing">Treating Quality as a Product Decision</a></li>
+          <li><a href="#mp-governance">Governance as a Product Problem</a></li>
+          <li><a href="#mp-production-ready">Defining Done Beyond Working</a></li>
+          <li><a href="#mp-looking-back">Why This Project Points Me Toward Product Management</a></li>
         </ol>
       </nav>
 
-      <h3 id="mp-working-solo">Working Solo Under a Real Deadline</h3>
+      <h3 id="mp-working-solo">Owning the Product End to End, Alone</h3>
       <p>
-        The hardest part of this capstone was not any individual technical problem. It was managing
-        a full project lifecycle — scoping, building, testing, and documenting — entirely on my own,
-        while carrying a full course load and an internship. There were weeks where the capstone
-        fell to the bottom of the queue, and I missed status report deadlines that I had to go back
-        and explain. That was uncomfortable. It was also real: shipping something end-to-end, solo,
-        under time pressure, is exactly the situation I will be in again, and I learned more about
-        my own planning instincts from the gaps than from the parts that went smoothly.
+        I have spent the last two years working on product and engineering teams where someone else
+        owned the roadmap, the architecture decisions, or both. At Disney's Citizen Development and
+        AI team I collaborated across four stakeholder groups on an AI governance problem not unlike
+        this one. At Kyron Medical I worked across four teams to improve a HIPAA-compliant voice AI
+        product. In both cases, I was one contributor among many. The capstone was the first time I
+        was responsible for every layer: scoping, building, testing, documenting, and shipping, while
+        carrying a full course load and an active internship.
       </p>
       <p>
-        The biggest scheduling failure was underestimating the E2E test suite. I scoped it as a
-        late-stage task — something to bolt on after the core features were done — when it should
-        have been scaffolded early as a forcing function for integration quality. I ended up writing
-        it under pressure in the final stretch, which is also when I found the two critical bugs it
-        surfaced. If the suite had been in place two weeks earlier, those bugs would have been
-        caught and fixed with time to spare instead of in a crunch.
-      </p>
-
-      <h3 id="mp-data-queries">Learning to Design Data for the Queries You'll Actually Run</h3>
-      <p>
-        The archived connector bug is a small example of something I now see everywhere. When I
-        designed the audit log, I thought about it as a record of events. I did not think about it
-        as a query that would need to join data that might no longer exist in its original form.
-        An "archived connector" is a previously approved integration that was later decommissioned —
-        its row is still in the database, but it falls outside the default query scope when you are
-        only joining active records. The bug appeared when I tried to display audit history for one
-        of those connectors months after the initial schema was written, and my own UI crashed on
-        my own schema.
+        I did not manage that well, and I want to be specific about where I failed. I missed status
+        report deadlines because I let the capstone fall to the bottom of the queue during heavy
+        internship weeks. That was a prioritization mistake, not a capacity mistake. I had time; I
+        allocated it poorly. The more consequential scheduling failure was sequencing the E2E test
+        suite as a late-stage task, something to bolt on after the core features were done. It should
+        have been scaffolded early, as a forcing function for integration quality. I ended up writing
+        it under pressure in the final stretch, which is exactly when it found the two critical bugs.
+        Had the suite existed two weeks earlier, those bugs would have been fixed with time to spare.
       </p>
       <p>
-        I came away with a habit I carry into every data model now: before I finalize a schema, I
-        write the queries I expect to run against it. Not the insert queries. The read queries, the
-        join queries, the edge-case queries — the ones that will run in six months when the data
-        has accumulated and some of it has changed state. That discipline would have caught the null
-        actor issue in design rather than in testing.
+        What I took from the gaps is a more honest picture of my own planning instincts. I am good
+        at executing within a defined scope. I am not naturally aggressive about surfacing risk early
+        and sequencing work so the riskiest parts are tested first. That is a gap I am aware of and
+        actively working on.
       </p>
 
-      <h3 id="mp-testing">What Automated Testing Actually Costs</h3>
+      <h3 id="mp-data-queries">Turning User Questions into Requirements</h3>
       <p>
-        I have written unit tests throughout my work. What I had undervalued — until the Playwright
-        suite on this project — was the cost of writing tests that only test what is easy to test.
-        Unit tests for components in isolation gave me confidence in the components. They gave me
-        no information about whether the components worked together.
+        At Kyron Medical, I spent time analyzing over 100 call recordings to understand where the
+        AI receptionist was failing. The finding that stuck with me was that more than 70 percent of
+        failures came from conversation design problems, not from model capability. The model could
+        handle the task; the product had not been designed around the questions users would actually
+        ask. That insight changed how I thought about requirements: the user's question is the
+        requirement, not the feature that answers it.
       </p>
       <p>
-        The E2E suite was slower to write and slower to run. It required a seeded test database,
-        per-role user management, and careful sequencing of steps. But it was the only layer that
-        caught the two most consequential bugs in the project, both integration-layer failures
-        invisible to any component-level test. I learned that the value of a test is proportional
-        to how close it gets to the actual user experience — and that the pyramid shape matters:
-        a wide unit base is not a substitute for meaningful coverage at the system boundary.
-      </p>
-
-      <h3 id="mp-governance">Governance as a Design Problem</h3>
-      <p>
-        The insight that changed how I thought about this project was realizing that the audit log
-        is not a feature — it is the product. Everything else in the system exists to generate that
-        log faithfully. Once I saw it that way, the design decisions got clearer. When I was
-        uncertain whether to handle something in application code or in the database, I asked:
-        which approach produces a more trustworthy audit record? The answer was almost always the
-        database.
+        I did not apply that thinking consistently when I designed the AI Governance Tracker's data
+        model. I designed the audit log as a record of events, which is correct. What I did not do
+        was write down the questions users would need to ask of that record before I finalized the
+        schema. An archived connector is a previously approved integration that was later
+        decommissioned; its row is still in the database but falls outside the default query scope
+        when you are only joining active records. The bug appeared when I tried to display audit
+        history for one of those connectors months after the schema was written, and my own UI
+        crashed on my own schema.
       </p>
       <p>
-        I am accustomed to thinking about software in terms of users and features. This project
-        asked me to think about software in terms of processes and accountability — about what it
-        means to design a system that organizations can trust to record what actually happened.
-        That shift is one I am taking into every product and engineering role I step into next.
+        The habit I carry forward is writing the read queries before finalizing the write schema.
+        Not the insert queries. The queries users will actually run in six months when the data has
+        accumulated and some of it has changed state. That discipline would have caught both the
+        null actor and the archived connector issue in design rather than in testing.
       </p>
 
-      <h3 id="mp-production-ready">The Gap Between Working and Production-Ready</h3>
+      <h3 id="mp-testing">Treating Quality as a Product Decision</h3>
       <p>
-        The null actor crash is representative of a pattern I did not fully understand before this
-        project. The feature worked for every test case I ran by hand. It failed on a
-        system-generated event I had not thought to test for, in a display path I had not thought
-        to test at all. Production-readiness is not about code quality in the abstract. It is about
-        coverage: having tested the paths that real users will take, including the ones that were
-        never designed for.
+        Before this project, I thought about testing mainly as a technical practice. Write unit
+        tests for components, verify they pass, move on. The Playwright suite on this project
+        reframed it as a product decision: how much quality do I want to buy, and at which layer
+        in the system?
       </p>
       <p>
-        What I carry forward is the habit of asking, before I consider something done: what happens
-        to this feature when the data it expects is missing, archived, null, or in a state that was
-        never designed for? The answer to that question is usually where the real work is.
+        Unit tests for components gave me confidence in the components in isolation. They gave me
+        no information about whether the components worked together across real network boundaries,
+        real database states, and real user flows. The E2E suite was slower to write and slower to
+        run. It required a seeded test database, per-role user management, and careful sequencing.
+        But it was the only layer that caught the two most consequential bugs in the project, both
+        integration-layer failures invisible to any component-level test.
+      </p>
+      <p>
+        The lesson I carry is that the testing pyramid is a resource allocation question, not just a
+        technical taxonomy. A wide unit base is necessary. It is not sufficient. Meaningful coverage
+        at the system boundary, the layer closest to the actual user experience, is where the
+        expensive bugs actually live. For a governance tool where an undetected bug in the audit
+        display undermines the product's core promise, that layer is not optional.
       </p>
 
-      <h3 id="mp-looking-back">What This Project Tells Me About the Kind of Engineer I Want to Be</h3>
+      <h3 id="mp-governance">Governance as a Product Problem</h3>
       <p>
-        I entered this capstone thinking of myself primarily as a builder. I am leaving it with a
-        broader sense of what engineering means. The features matter. The architecture matters more.
-        The audit trail — the evidence that the system did what it was supposed to do — matters most
-        of all in the kind of enterprise context this project represents.
+        The insight that changed how I thought about this project arrived about two-thirds of the
+        way through: the audit log is not a feature. It is the product. Everything else in the
+        system exists to generate that log faithfully. Once I saw it that way, every ambiguous design
+        decision got clearer. When I was uncertain whether to handle something in application code
+        or in the database, I asked which approach produces a more trustworthy audit record. The
+        answer was almost always the database.
       </p>
       <p>
-        I want to build systems that are honest about their own state: systems that know when data
-        is missing and say so rather than crashing, systems that keep a record of what happened so
-        that when something goes wrong — and something always goes wrong — the evidence exists to
-        understand it. This project gave me a small but concrete experience of what that actually
-        looks like to build.
+        I work on a related problem at my internship.
+        {/* [CONFIRM WITH JJ] Can you say more about the AI governance work at Disney here? E.g., the nature of the problem, the scale, or what the team is trying to achieve, without disclosing confidential details. */}
+        What I can say is that the problem of making AI adoption auditable and accountable is not
+        an academic one. Enterprise teams are under real pressure to show regulators, legal teams,
+        and their own leadership that AI integrations were reviewed appropriately before reaching
+        production. The AI Governance Tracker is a small, concrete implementation of that problem.
+      </p>
+      <p>
+        I am drawn to this space because it sits at the intersection of technical depth and
+        organizational trust. Getting the data model right matters. Getting the role model right
+        matters. But what ultimately matters is whether the people who depend on the system trust
+        it to record what actually happened. That is a product problem, not just an engineering one.
+      </p>
+
+      <h3 id="mp-production-ready">Defining Done Beyond Working</h3>
+      <p>
+        Before this project, my definition of done was roughly "the feature works for the cases I
+        tested." The null actor crash was a direct consequence of that definition. The audit history
+        view worked for every case I ran by hand. It failed on a system-generated event I had not
+        thought to test for, in a display path I had not thought to test at all.
+      </p>
+      <p>
+        What the capstone taught me is that "done" has to include acceptance criteria for unhappy
+        paths: what does the feature do when the data it expects is missing, archived, null, or in
+        a state that was never designed for? I did not write those criteria before building the audit
+        display. If I had, the question "what happens when actor_id is null?" would have been
+        answered before I wrote the query, not after the UI crashed.
+      </p>
+      <p>
+        I now write unhappy-path acceptance criteria alongside happy-path ones for any feature that
+        touches user-generated or time-varying data. That practice would not have prevented every
+        bug in this project. It would have prevented the two most expensive ones.
+      </p>
+
+      <h3 id="mp-looking-back">Why This Project Points Me Toward Product Management</h3>
+      <p>
+        I entered this capstone as someone who could build software. I am leaving it with a clearer
+        understanding of why I do not want to spend my career primarily building it. The parts of
+        this project I found most engaging were not the implementation decisions. They were the
+        product decisions: what does the system have to guarantee, and to whom? Which trade-offs are
+        worth making, and which ones are not? What does "done" mean when the product's core promise
+        is an accurate record of what actually happened?
+      </p>
+      <p>
+        My internships have reinforced this. At AWS, I shipped a Cognito-authenticated dashboard
+        beyond the original scope of my role because I could see the monitoring gap it would close;
+        the technical execution was satisfying, but what I remember is the conversation with the
+        team about which metrics would actually change behavior. At Kyron Medical, the most
+        interesting work was not improving the model; it was figuring out that 70 percent of AI
+        failures were conversation design problems, which reframed the entire roadmap. At Disney,
+        the problem I am working on is fundamentally a question of what an enterprise AI governance
+        process needs to guarantee in order for the organization to trust it.
+      </p>
+      <p>
+        I want to be a product manager who is technical enough to make honest trade-offs with
+        engineers, specific enough to write meaningful acceptance criteria, and focused on the
+        category of problems where trust and accountability are the product. AI governance is that
+        category. This capstone was a small, concrete version of the work I want to spend my career
+        doing at scale.
       </p>
     </div>
   );
@@ -552,7 +659,7 @@ function AnnotatedBibliography() {
     <div className="capstone-prose">
       <p>
         The sources below are grouped by the role they played in the project. Rather than annotate
-        each citation individually, I've written a brief synthesis for each cluster describing how
+        each citation individually, I have written a brief synthesis for each cluster describing how
         these references shaped the design decisions I actually made.
       </p>
 
@@ -569,14 +676,14 @@ function AnnotatedBibliography() {
 
       <h3 id="bib-database">Database Authorization: Supabase and PostgreSQL RLS</h3>
       <p className="bib-cluster">
-        The decision to enforce RBAC at the database layer rather than in application middleware
-        came directly from working through the Supabase RLS documentation alongside the PostgreSQL
-        RLS specification. The Supabase guide introduced the JWT-claims pattern for gating row
-        access; the PostgreSQL reference was necessary for the edge cases Supabase's examples
-        didn't cover — specifically, the nullable foreign key on <code>audit_events</code> and
-        the conditional policy allowing system-generated rows with a null actor. The Supabase
-        database functions reference supported the atomic duplicate-detection check at intake,
-        which runs as a stored function to prevent concurrent submissions from slipping through.
+        My decision to enforce RBAC at the database layer rather than in application middleware came
+        directly from working through the Supabase RLS documentation alongside the PostgreSQL RLS
+        specification. The Supabase guide introduced the JWT-claims pattern for gating row access;
+        the PostgreSQL reference was necessary for the edge cases Supabase's examples did not cover,
+        specifically the nullable foreign key on <code>audit_events</code> and the conditional policy
+        allowing system-generated rows with a null actor. The Supabase database functions reference
+        supported the atomic duplicate-detection check at intake, which runs as a stored function to
+        prevent concurrent submissions from slipping through.
       </p>
       <div className="bib-entry">
         <p className="bib-ref">Supabase. (2024). <em>Row level security.</em> Supabase Documentation. https://supabase.com/docs/guides/auth/row-level-security</p>
@@ -590,13 +697,13 @@ function AnnotatedBibliography() {
 
       <h3 id="bib-e2e">End-to-End Testing: Playwright</h3>
       <p className="bib-cluster">
-        Two Playwright references shaped the test suite's structure in complementary ways. The
-        core documentation provided the page object model pattern, authentication state reuse
-        (which kept the suite fast by authenticating each gate-role user once at setup), and
-        network mocking for isolating tests from live Supabase calls during CI. The best practices
-        guide pushed the suite toward testing from the user's perspective — using accessible role
-        and label text rather than CSS selectors — which is what made the tests resilient to
-        layout changes and readable as documentation of expected behavior.
+        Two Playwright references shaped my test suite's structure in complementary ways. The core
+        documentation provided the page object model pattern, authentication state reuse (which kept
+        the suite fast by authenticating each gate-role user once at setup), and network mocking for
+        isolating tests from live Supabase calls during CI. The best practices guide pushed me toward
+        testing from the user's perspective, using accessible role and label text rather than CSS
+        selectors, which made the tests resilient to layout changes and readable as documentation of
+        expected behavior.
       </p>
       <div className="bib-entry">
         <p className="bib-ref">Microsoft. (2024). <em>Playwright documentation.</em> https://playwright.dev/docs/intro</p>
@@ -607,14 +714,14 @@ function AnnotatedBibliography() {
 
       <h3 id="bib-methodology">Engineering Methodology: Continuous Delivery and Refactoring</h3>
       <p className="bib-cluster">
-        Fowler's <em>Refactoring</em> influenced the approach to the audit-display bug fix:
-        rather than adding conditional logic to the display component, the fix moved data-resolution
-        to the query layer — an application of making implicit things explicit. Humble and Farley's
-        testing pyramid from <em>Continuous Delivery</em> provided the framework for understanding,
-        after the fact, why the two critical bugs were invisible to the unit test suite: they were
-        integration-layer failures that only the E2E layer could reach. Both books argued for
-        positions I arrived at empirically during this project, which made reading them retroactively
-        a useful way to put language to what I had experienced.
+        Fowler's <em>Refactoring</em> influenced how I approached the audit-display bug fix: rather
+        than adding conditional logic to the display component, I moved data-resolution to the query
+        layer, an application of making implicit things explicit in the right place. Humble and
+        Farley's testing pyramid from <em>Continuous Delivery</em> gave me the framework for
+        understanding, after the fact, why the two critical bugs were invisible to my unit test suite:
+        they were integration-layer failures that only the E2E layer could reach. Both books argued
+        for positions I had arrived at empirically during the project, which made reading them
+        retroactively a useful way to put language to what I had experienced.
       </p>
       <div className="bib-entry">
         <p className="bib-ref">Fowler, M. (2018). <em>Refactoring: Improving the design of existing code</em> (2nd ed.). Addison-Wesley Professional.</p>
@@ -625,13 +732,15 @@ function AnnotatedBibliography() {
 
       <h3 id="bib-frontend">Frontend: React and TypeScript</h3>
       <p className="bib-cluster">
-        The React documentation was the primary reference for hooks and state management patterns
-        throughout the frontend — particularly for lifting state to control gate action visibility
+        The React documentation was my primary reference for hooks and state management patterns
+        throughout the frontend, particularly for lifting state to control gate action visibility
         based on the authenticated user's role. The TypeScript handbook was essential for the
-        audit-display patch: understanding how TypeScript models nullable types from a
-        PostgreSQL nullable column (via Supabase's generated types) clarified why{' '}
+        audit-display patch: understanding how TypeScript models nullable types from a PostgreSQL
+        nullable column (via Supabase's generated types) clarified why{' '}
         <code>actor?.display_name ?? 'System'</code> was the right null-safe pattern rather than
-        a conditional block.
+        a conditional block. My AWS Solutions Architect and ML Engineer certifications gave me
+        enough infrastructure fluency to reason about the deployment context without needing to
+        look up fundamentals.
       </p>
       <div className="bib-entry">
         <p className="bib-ref">Meta Open Source. (2024). <em>React documentation.</em> https://react.dev</p>
@@ -642,14 +751,16 @@ function AnnotatedBibliography() {
 
       <h3 id="bib-governance">Governance Frameworks: RBAC, ABAC, and AI Principles</h3>
       <p className="bib-cluster">
-        The NIST ABAC publication informed the RBAC vs. ABAC decision for gate assignment. The
-        project ultimately uses static roles (RBAC) rather than per-submission attributes because
-        static roles are simpler to audit: the policy is in the database schema, not buried in
-        per-row attribute logic. The OECD AI Principles — particularly the accountability and
-        transparency principles — provided the conceptual grounding for why a governance tool needs
-        an append-only audit log rather than a mutable status field. Accountability, in the OECD
-        framing, requires knowing not just the current state of a decision but the full history of
-        how it was reached.
+        The NIST ABAC publication informed my RBAC vs. ABAC decision for gate assignment. I chose
+        static roles (RBAC) rather than per-submission attributes because static roles are simpler
+        to audit: the policy is in the database schema, not buried in per-row attribute logic. That
+        trade-off made sense for the current scope; the next-steps roadmap includes per-connector
+        delegation, which would require moving toward attribute-based assignment. The OECD AI
+        Principles (particularly accountability and transparency) provided the conceptual grounding
+        for why a governance tool needs an append-only audit log rather than a mutable status field.
+        Accountability, in the OECD framing, requires knowing not just the current state of a
+        decision but the full history of how it was reached, which is exactly the design constraint
+        that shaped the audit_events schema.
       </p>
       <div className="bib-entry">
         <p className="bib-ref">NIST. (2020). <em>Guide to attribute based access control (ABAC) definition and considerations</em> (NIST SP 800-162). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-162</p>
