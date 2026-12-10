@@ -94,7 +94,7 @@ function CapstoneOverview({ navigateTo }: { navigateTo: (n: number) => void }) {
           <span className="capstone-nav-label">My Perspective →</span>
         </button>
         <button className="capstone-nav-card" onClick={() => navigateTo(4)}>
-          <strong>Sources</strong>
+          <strong>Annotated Bibliography</strong>
           <p>The references that shaped the architecture, testing strategy, and governance design decisions.</p>
           <span className="capstone-nav-label">Annotated Bibliography →</span>
         </button>
@@ -109,16 +109,16 @@ function UsersPerspective() {
   return (
     <div className="capstone-prose">
 
-      <div className="capstone-toc">
-        <p className="toc-title">On this page</p>
-        <ul>
+      <nav className="capstone-toc" aria-label="Page contents">
+        <strong className="toc-title">Contents</strong>
+        <ol className="toc-list">
           <li><a href="#up-role-based-views">Role-Based Views</a></li>
           <li><a href="#up-what-you-get">What You Get</a></li>
           <li><a href="#up-submitting">Submitting a Connector Request</a></li>
           <li><a href="#up-tracking">Tracking Progress Through the Gates</a></li>
           <li><a href="#up-audit-trail">The Audit Trail</a></li>
-        </ul>
-      </div>
+        </ol>
+      </nav>
 
       <h3 id="up-role-based-views">Role-Based Views</h3>
       <p>
@@ -197,13 +197,13 @@ function UsersPerspective() {
 // ─── Tab 3: Developer's Perspective ─────────────────────────────────────────
 
 const DEV_TOC = [
-  { id: 'architecture', label: 'Architecture: Why the Database Enforces Authorization' },
-  { id: 'data-model', label: 'Data Model' },
-  { id: 'admin-view', label: 'Admin View: Monitoring Gate Health' },
-  { id: 'gate-tracking-table', label: 'Gate Tracking Table' },
-  { id: 'audit-display-bug', label: 'Fixing a Null-Actor Crash in the Audit Display' },
-  { id: 'e2e-testing', label: 'End-to-End Testing with Playwright' },
-  { id: 'conclusion', label: 'Conclusion and Next Steps' },
+  { id: 'dp-architecture', label: 'Architecture: Why the Database Enforces Authorization' },
+  { id: 'dp-data-model', label: 'Data Model' },
+  { id: 'dp-admin-view', label: 'Admin View: Monitoring Gate Health' },
+  { id: 'dp-gate-tracking-table', label: 'Gate Tracking Table' },
+  { id: 'dp-audit-display-bug', label: 'Fixing a Null-Actor Crash in the Audit Display' },
+  { id: 'dp-e2e-testing', label: 'End-to-End Testing with Playwright' },
+  { id: 'dp-conclusion', label: 'Conclusion and Next Steps' },
 ];
 
 function DevelopersPerspective() {
@@ -230,7 +230,7 @@ function DevelopersPerspective() {
         </ol>
       </nav>
 
-      <h3 id="architecture">Architecture: Why the Database Enforces Authorization</h3>
+      <h3 id="dp-architecture">Architecture: Why the Database Enforces Authorization</h3>
       <p>
         The application is built on Supabase with PostgreSQL as the backing store. The key
         architectural decision was to push role-based access control (RBAC) enforcement into the
@@ -246,7 +246,7 @@ function DevelopersPerspective() {
         state and approve a gate that isn't theirs. With RLS, that attempt never reaches the data.
       </p>
 
-      <h3 id="data-model">Data Model</h3>
+      <h3 id="dp-data-model">Data Model</h3>
       <p>
         The core schema centers on three tables. <code>connectors</code> holds the submission record
         — name, description, submitter, and overall status. <code>gate_reviews</code> has one row per
@@ -309,7 +309,7 @@ CREATE TABLE gate_reviews (
 );`}</pre>
       </div>
 
-      <h3 id="admin-view">Admin View: Monitoring Gate Health</h3>
+      <h3 id="dp-admin-view">Admin View: Monitoring Gate Health</h3>
       <p>
         The Approvals &amp; Audits dashboard gives admins a real-time view of workflow health. The
         Overview tab surfaces workflow metrics (total connectors, pending triage, approved) and a
@@ -326,7 +326,7 @@ CREATE TABLE gate_reviews (
         <p className="screenshot-caption">Admin overview: workflow metrics and the Needs Attention panel surfacing connectors blocked at each gate</p>
       </div>
 
-      <h3 id="gate-tracking-table">Gate Tracking Table</h3>
+      <h3 id="dp-gate-tracking-table">Gate Tracking Table</h3>
       <p>
         The Connector Approvals table shows every connector alongside its status at each gate.
         Reviewers see only their assigned gate's action column; the other gates render as read-only
@@ -343,7 +343,7 @@ CREATE TABLE gate_reviews (
         <p className="screenshot-caption">The gate tracking table — each connector shows its current status at every approval gate</p>
       </div>
 
-      <h3 id="audit-display-bug">Fixing a Null-Actor Crash in the Audit Display</h3>
+      <h3 id="dp-audit-display-bug">Fixing a Null-Actor Crash in the Audit Display</h3>
       <p>
         A bug surfaced during E2E testing: the audit history view crashed when an event's{' '}
         <code>actor_id</code> was null (system-generated events) or when the referenced connector
@@ -376,7 +376,7 @@ LEFT JOIN connectors c ON ae.connector_id = c.id  -- archived rows now resolved
 WHERE ae.connector_id = $1;`}</pre>
       </div>
 
-      <h3 id="e2e-testing">End-to-End Testing with Playwright</h3>
+      <h3 id="dp-e2e-testing">End-to-End Testing with Playwright</h3>
       <p>
         The Playwright suite covers three flows: the happy path (a request moving through all four
         gate approvals), the rejection flow (a gate rejection with comment verification and audit
@@ -397,7 +397,7 @@ WHERE ae.connector_id = $1;`}</pre>
         where system-boundary bugs actually live.
       </p>
 
-      <h3 id="conclusion">Conclusion and Next Steps</h3>
+      <h3 id="dp-conclusion">Conclusion and Next Steps</h3>
       <p>
         Building Claude Connector Tracker end-to-end solidified a few technical convictions I carry
         forward: authorization belongs in the database, not the application layer; audit trails are
@@ -430,17 +430,17 @@ function MyPerspective() {
   return (
     <div className="capstone-prose">
 
-      <div className="capstone-toc">
-        <p className="toc-title">On this page</p>
-        <ul>
+      <nav className="capstone-toc" aria-label="Page contents">
+        <strong className="toc-title">Contents</strong>
+        <ol className="toc-list">
           <li><a href="#mp-working-solo">Working Solo Under a Real Deadline</a></li>
           <li><a href="#mp-data-queries">Learning to Design Data for the Queries You'll Actually Run</a></li>
           <li><a href="#mp-testing">What Automated Testing Actually Costs</a></li>
           <li><a href="#mp-governance">Governance as a Design Problem</a></li>
           <li><a href="#mp-production-ready">The Gap Between Working and Production-Ready</a></li>
           <li><a href="#mp-looking-back">What This Project Tells Me About the Kind of Engineer I Want to Be</a></li>
-        </ul>
-      </div>
+        </ol>
+      </nav>
 
       <h3 id="mp-working-solo">Working Solo Under a Real Deadline</h3>
       <p>
@@ -556,16 +556,16 @@ function AnnotatedBibliography() {
         these references shaped the design decisions I actually made.
       </p>
 
-      <div className="capstone-toc">
-        <p className="toc-title">On this page</p>
-        <ul>
+      <nav className="capstone-toc" aria-label="Page contents">
+        <strong className="toc-title">Contents</strong>
+        <ol className="toc-list">
           <li><a href="#bib-database">Database Authorization: Supabase and PostgreSQL RLS</a></li>
           <li><a href="#bib-e2e">End-to-End Testing: Playwright</a></li>
           <li><a href="#bib-methodology">Engineering Methodology: Continuous Delivery and Refactoring</a></li>
           <li><a href="#bib-frontend">Frontend: React and TypeScript</a></li>
           <li><a href="#bib-governance">Governance Frameworks: RBAC, ABAC, and AI Principles</a></li>
-        </ul>
-      </div>
+        </ol>
+      </nav>
 
       <h3 id="bib-database">Database Authorization: Supabase and PostgreSQL RLS</h3>
       <p className="bib-cluster">
