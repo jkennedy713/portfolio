@@ -64,7 +64,7 @@ function CapstoneOverview({ navigateTo }: { navigateTo: (n: number) => void }) {
       <ul>
         <li><strong>Backend / Database:</strong> Supabase (PostgreSQL) with row-level security enforcing RBAC at the database layer</li>
         <li><strong>Frontend:</strong> React with TypeScript, deployed to StudioShare (us-west-2)</li>
-        <li><strong>End-to-End Testing:</strong> Playwright — happy-path, gate rejection, and audit log verification flows</li>
+        <li><strong>End-to-End Testing:</strong> Playwright (happy-path, gate rejection, and audit log verification flows)</li>
         <li><strong>Authentication:</strong> Supabase Auth with JWT-based role assignment</li>
       </ul>
 
