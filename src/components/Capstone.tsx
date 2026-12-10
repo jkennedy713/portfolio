@@ -108,14 +108,32 @@ function CapstoneOverview({ navigateTo }: { navigateTo: (n: number) => void }) {
 function UsersPerspective() {
   return (
     <div className="capstone-prose">
+
+      <div className="capstone-toc">
+        <p className="toc-title">On this page</p>
+        <ul>
+          <li><a href="#up-role-based-views">Role-Based Views</a></li>
+          <li><a href="#up-what-you-get">What You Get</a></li>
+          <li><a href="#up-submitting">Submitting a Connector Request</a></li>
+          <li><a href="#up-tracking">Tracking Progress Through the Gates</a></li>
+          <li><a href="#up-audit-trail">The Audit Trail</a></li>
+        </ul>
+      </div>
+
+      <h3 id="up-role-based-views">Role-Based Views</h3>
       <p>
         Claude Connector Tracker serves three distinct roles — <strong>submitters</strong> who request
         new integrations, <strong>gate reviewers</strong> who evaluate each request at their assigned
         approval stage, and <strong>admins</strong> who oversee the full workflow. What you see and
         can do in the tool depends on which role you hold.
       </p>
+      <ul>
+        <li>As a <strong>submitter</strong>, you can view your own connector requests and track their current gate status.</li>
+        <li>As a <strong>gate reviewer</strong> (for example, a security engineer assigned to the Security+GIS gate), you can see only the submissions waiting for your review and approve or reject each one with a required comment.</li>
+        <li>As an <strong>admin</strong>, you can see all active submissions across every gate, view workflow metrics, filter by attention flags, and pull the full audit history for any connector.</li>
+      </ul>
 
-      <h3>What You Get</h3>
+      <h3 id="up-what-you-get">What You Get</h3>
       <ul>
         <li>Live gate status for every connector — no more emailing to find out where a request stands</li>
         <li>A permanent, queryable audit trail for every decision: who acted, when, and why</li>
@@ -124,7 +142,7 @@ function UsersPerspective() {
         <li>CSV export for compliance reporting, available to admins at any time</li>
       </ul>
 
-      <h3>Submitting a Connector Request</h3>
+      <h3 id="up-submitting">Submitting a Connector Request</h3>
       <p>
         As a product manager who needs to integrate a new AI-powered analytics service into your
         company's data platform, open the Claude Connector Tracker and click <strong>Request a
@@ -145,7 +163,7 @@ function UsersPerspective() {
         <p className="screenshot-caption">The connector request form — name and business justification are required before submission</p>
       </div>
 
-      <h3>Tracking Progress Through the Gates</h3>
+      <h3 id="up-tracking">Tracking Progress Through the Gates</h3>
       <p>
         You can follow your request as it moves through each stage of the approval process. The status
         view shows the current gate — Product/Engineering, Security+GIS, or Legal — and whether it is
@@ -159,15 +177,7 @@ function UsersPerspective() {
         stays in the record as-is, keeping the audit trail intact.
       </p>
 
-      <h3>Role-Based Views</h3>
-      <p>What you see in the tool depends on your role:</p>
-      <ul>
-        <li>As a <strong>submitter</strong>, you can view your own connector requests and track their current gate status.</li>
-        <li>As a <strong>gate reviewer</strong> (for example, a security engineer assigned to the Security+GIS gate), you can see only the submissions waiting for your review and approve or reject each one with a required comment.</li>
-        <li>As an <strong>admin</strong>, you can see all active submissions across every gate, view workflow metrics, filter by attention flags, and pull the full audit history for any connector.</li>
-      </ul>
-
-      <h3>The Audit Trail</h3>
+      <h3 id="up-audit-trail">The Audit Trail</h3>
       <p>
         Every action in the system is recorded automatically — you never have to remember to log
         anything. When your compliance team needs to demonstrate that a connector was properly
@@ -419,7 +429,20 @@ WHERE ae.connector_id = $1;`}</pre>
 function MyPerspective() {
   return (
     <div className="capstone-prose">
-      <h3>Working Solo Under a Real Deadline</h3>
+
+      <div className="capstone-toc">
+        <p className="toc-title">On this page</p>
+        <ul>
+          <li><a href="#mp-working-solo">Working Solo Under a Real Deadline</a></li>
+          <li><a href="#mp-data-queries">Learning to Design Data for the Queries You'll Actually Run</a></li>
+          <li><a href="#mp-testing">What Automated Testing Actually Costs</a></li>
+          <li><a href="#mp-governance">Governance as a Design Problem</a></li>
+          <li><a href="#mp-production-ready">The Gap Between Working and Production-Ready</a></li>
+          <li><a href="#mp-looking-back">What This Project Tells Me About the Kind of Engineer I Want to Be</a></li>
+        </ul>
+      </div>
+
+      <h3 id="mp-working-solo">Working Solo Under a Real Deadline</h3>
       <p>
         The hardest part of this capstone was not any individual technical problem. It was managing
         a full project lifecycle — scoping, building, testing, and documenting — entirely on my own,
@@ -438,7 +461,7 @@ function MyPerspective() {
         caught and fixed with time to spare instead of in a crunch.
       </p>
 
-      <h3>Learning to Design Data for the Queries You'll Actually Run</h3>
+      <h3 id="mp-data-queries">Learning to Design Data for the Queries You'll Actually Run</h3>
       <p>
         The archived connector bug is a small example of something I now see everywhere. When I
         designed the audit log, I thought about it as a record of events. I did not think about it
@@ -457,7 +480,7 @@ function MyPerspective() {
         actor issue in design rather than in testing.
       </p>
 
-      <h3>What Automated Testing Actually Costs</h3>
+      <h3 id="mp-testing">What Automated Testing Actually Costs</h3>
       <p>
         I have written unit tests throughout my work. What I had undervalued — until the Playwright
         suite on this project — was the cost of writing tests that only test what is easy to test.
@@ -473,7 +496,7 @@ function MyPerspective() {
         a wide unit base is not a substitute for meaningful coverage at the system boundary.
       </p>
 
-      <h3>Governance as a Design Problem</h3>
+      <h3 id="mp-governance">Governance as a Design Problem</h3>
       <p>
         The insight that changed how I thought about this project was realizing that the audit log
         is not a feature — it is the product. Everything else in the system exists to generate that
@@ -489,7 +512,7 @@ function MyPerspective() {
         That shift is one I am taking into every product and engineering role I step into next.
       </p>
 
-      <h3>The Gap Between Working and Production-Ready</h3>
+      <h3 id="mp-production-ready">The Gap Between Working and Production-Ready</h3>
       <p>
         The null actor crash is representative of a pattern I did not fully understand before this
         project. The feature worked for every test case I ran by hand. It failed on a
@@ -504,7 +527,7 @@ function MyPerspective() {
         never designed for? The answer to that question is usually where the real work is.
       </p>
 
-      <h3>What This Project Tells Me About the Kind of Engineer I Want to Be</h3>
+      <h3 id="mp-looking-back">What This Project Tells Me About the Kind of Engineer I Want to Be</h3>
       <p>
         I entered this capstone thinking of myself primarily as a builder. I am leaving it with a
         broader sense of what engineering means. The features matter. The architecture matters more.
@@ -533,7 +556,18 @@ function AnnotatedBibliography() {
         these references shaped the design decisions I actually made.
       </p>
 
-      <h3>Database Authorization: Supabase and PostgreSQL RLS</h3>
+      <div className="capstone-toc">
+        <p className="toc-title">On this page</p>
+        <ul>
+          <li><a href="#bib-database">Database Authorization: Supabase and PostgreSQL RLS</a></li>
+          <li><a href="#bib-e2e">End-to-End Testing: Playwright</a></li>
+          <li><a href="#bib-methodology">Engineering Methodology: Continuous Delivery and Refactoring</a></li>
+          <li><a href="#bib-frontend">Frontend: React and TypeScript</a></li>
+          <li><a href="#bib-governance">Governance Frameworks: RBAC, ABAC, and AI Principles</a></li>
+        </ul>
+      </div>
+
+      <h3 id="bib-database">Database Authorization: Supabase and PostgreSQL RLS</h3>
       <p className="bib-cluster">
         The decision to enforce RBAC at the database layer rather than in application middleware
         came directly from working through the Supabase RLS documentation alongside the PostgreSQL
@@ -554,7 +588,7 @@ function AnnotatedBibliography() {
         <p className="bib-ref">Supabase. (2024). <em>Database functions.</em> Supabase Documentation. https://supabase.com/docs/guides/database/functions</p>
       </div>
 
-      <h3>End-to-End Testing: Playwright</h3>
+      <h3 id="bib-e2e">End-to-End Testing: Playwright</h3>
       <p className="bib-cluster">
         Two Playwright references shaped the test suite's structure in complementary ways. The
         core documentation provided the page object model pattern, authentication state reuse
@@ -571,7 +605,7 @@ function AnnotatedBibliography() {
         <p className="bib-ref">Playwright. (2024). <em>Best practices.</em> Playwright Documentation. https://playwright.dev/docs/best-practices</p>
       </div>
 
-      <h3>Engineering Methodology: Continuous Delivery and Refactoring</h3>
+      <h3 id="bib-methodology">Engineering Methodology: Continuous Delivery and Refactoring</h3>
       <p className="bib-cluster">
         Fowler's <em>Refactoring</em> influenced the approach to the audit-display bug fix:
         rather than adding conditional logic to the display component, the fix moved data-resolution
@@ -589,7 +623,7 @@ function AnnotatedBibliography() {
         <p className="bib-ref">Humble, J., &amp; Farley, D. (2010). <em>Continuous delivery: Reliable software releases through build, test, and deployment automation.</em> Addison-Wesley Professional.</p>
       </div>
 
-      <h3>Frontend: React and TypeScript</h3>
+      <h3 id="bib-frontend">Frontend: React and TypeScript</h3>
       <p className="bib-cluster">
         The React documentation was the primary reference for hooks and state management patterns
         throughout the frontend — particularly for lifting state to control gate action visibility
@@ -606,7 +640,7 @@ function AnnotatedBibliography() {
         <p className="bib-ref">Microsoft. (2024). <em>TypeScript handbook.</em> https://www.typescriptlang.org/docs/handbook</p>
       </div>
 
-      <h3>Governance Frameworks: RBAC, ABAC, and AI Principles</h3>
+      <h3 id="bib-governance">Governance Frameworks: RBAC, ABAC, and AI Principles</h3>
       <p className="bib-cluster">
         The NIST ABAC publication informed the RBAC vs. ABAC decision for gate assignment. The
         project ultimately uses static roles (RBAC) rather than per-submission attributes because
