@@ -22,6 +22,8 @@
     margin: 2rem 0 0.75rem;
     color: white;
     font-family: "Lato", sans-serif;
+    // offset for sticky nav (64px) + sticky sub-tabs (~66px) + breathing room
+    scroll-margin-top: 140px;
   }
 
   p {
@@ -56,6 +58,56 @@
 
   em {
     color: white;
+  }
+
+  // ── Table of contents ──────────────────────────────────────────────────────
+  .capstone-toc {
+    background: rgba(80, 0, 202, 0.08);
+    border: 1px solid rgba(80, 0, 202, 0.25);
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    margin: 0.5rem 0 2rem;
+    display: inline-block;
+    min-width: 280px;
+    max-width: 560px;
+
+    .toc-title {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #a07bff;
+      font-family: 'Courier Prime', monospace;
+      margin-bottom: 0.6rem;
+    }
+
+    .toc-list {
+      list-style: decimal;
+      padding-left: 1.25rem;
+      margin: 0;
+
+      li {
+        margin-bottom: 0.25rem;
+        font-size: 0.88rem;
+        color: rgba(255, 255, 255, 0.8);
+
+        a {
+          color: #c4a0ff;
+          text-decoration: none;
+
+          &:hover {
+            color: white;
+            text-decoration: underline;
+          }
+
+          &:focus-visible {
+            outline: 2px solid #5000ca;
+            outline-offset: 2px;
+            border-radius: 2px;
+          }
+        }
+      }
+    }
   }
 
   // ── Artifact/figure blocks ─────────────────────────────────────────────────
@@ -122,35 +174,52 @@
   // ── Navigation cards (Capstone overview launcher) ──────────────────────────
   .capstone-nav-cards {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
     margin: 2rem 0 1rem;
+  }
 
-    .capstone-nav-card {
-      background: rgba(80, 0, 202, 0.1);
-      border: 1px solid rgba(80, 0, 202, 0.3);
-      border-radius: 6px;
-      padding: 1rem 1.1rem;
+  .capstone-nav-card {
+    background: rgba(80, 0, 202, 0.1);
+    border: 1px solid rgba(80, 0, 202, 0.3);
+    border-radius: 6px;
+    padding: 1rem 1.1rem;
+    cursor: pointer;
+    text-align: left;
+    // reset button defaults
+    appearance: none;
+    color: inherit;
+    font-family: inherit;
+    transition: background 0.15s ease, border-color 0.15s ease;
 
-      strong {
-        display: block;
-        font-size: 0.9rem;
-        margin-bottom: 0.4rem;
-        color: #c4a0ff;
-      }
+    &:hover {
+      background: rgba(80, 0, 202, 0.18);
+      border-color: rgba(80, 0, 202, 0.55);
+    }
 
-      p {
-        font-size: 0.85rem;
-        opacity: 0.75;
-        margin-bottom: 0.6rem;
-        line-height: 1.5;
-      }
+    &:focus-visible {
+      outline: 2px solid #5000ca;
+      outline-offset: 2px;
+    }
 
-      .capstone-nav-label {
-        font-size: 0.8rem;
-        color: #a07bff;
-        font-family: 'Courier Prime', monospace;
-      }
+    strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+      color: #c4a0ff;
+    }
+
+    p {
+      font-size: 0.85rem;
+      opacity: 0.75;
+      margin-bottom: 0.6rem;
+      line-height: 1.5;
+    }
+
+    .capstone-nav-label {
+      font-size: 0.8rem;
+      color: #a07bff;
+      font-family: 'Courier Prime', monospace;
     }
   }
 
@@ -186,6 +255,23 @@
       color: #0d1116;
     }
 
+    .capstone-toc {
+      background: rgba(80, 0, 202, 0.05);
+      border-color: rgba(80, 0, 202, 0.2);
+
+      .toc-title {
+        color: #5000ca;
+      }
+
+      .toc-list li {
+        color: rgba(0, 0, 0, 0.75);
+
+        a {
+          color: #5000ca;
+        }
+      }
+    }
+
     .capstone-artifact {
       background: rgba(80, 0, 202, 0.06);
 
@@ -209,9 +295,13 @@
       }
     }
 
-    .capstone-nav-cards .capstone-nav-card {
+    .capstone-nav-card {
       background: rgba(80, 0, 202, 0.05);
       border-color: rgba(80, 0, 202, 0.2);
+
+      &:hover {
+        background: rgba(80, 0, 202, 0.1);
+      }
 
       strong { color: #5000ca; }
       .capstone-nav-label { color: #6020c8; }
@@ -239,6 +329,11 @@
 
     .capstone-nav-cards {
       grid-template-columns: 1fr;
+    }
+
+    .capstone-toc {
+      max-width: 100%;
+      display: block;
     }
 
     .capstone-code {

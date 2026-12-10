@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
@@ -18,9 +18,24 @@ function TabPanel({ children, value, index }: TabPanelProps) {
   );
 }
 
+const TAB_HASHES = [
+  '#capstone',
+  '#users-perspective',
+  '#developers-perspective',
+  '#my-perspective',
+  '#annotated-bibliography',
+];
+const HASH_TO_TAB: Record<string, number> = {
+  '#capstone': 0,
+  '#users-perspective': 1,
+  '#developers-perspective': 2,
+  '#my-perspective': 3,
+  '#annotated-bibliography': 4,
+};
+
 // ─── Tab 1: Capstone Overview ────────────────────────────────────────────────
 
-function CapstoneOverview() {
+function CapstoneOverview({ navigateTo }: { navigateTo: (n: number) => void }) {
   return (
     <div className="capstone-prose">
       <h3>Claude Connector Tracker</h3>
@@ -38,7 +53,10 @@ function CapstoneOverview() {
       </p>
 
       <div className="capstone-screenshot">
-        <img src={dashboardImg} alt="Claude Connector Tracker — main dashboard showing connector status counts and most-requested list" />
+        <img
+          src={dashboardImg}
+          alt="Claude Connector Tracker main dashboard showing connector status counts (69 total, 12 in progress, 15 approved, 17 awaiting review, 0 rejected) and a most-requested integrations list including Service Now, Power BI, GitLab, RunScope, and MicroStrategy"
+        />
         <p className="screenshot-caption">Dashboard showing live connector status counts and the most-requested integrations</p>
       </div>
 
@@ -60,21 +78,26 @@ function CapstoneOverview() {
       </ul>
 
       <div className="capstone-nav-cards">
-        <div className="capstone-nav-card">
+        <button className="capstone-nav-card" onClick={() => navigateTo(1)}>
           <strong>Using the tool</strong>
           <p>How submitters, reviewers, and admins experience the workflow from intake to approval.</p>
           <span className="capstone-nav-label">User's Perspective →</span>
-        </div>
-        <div className="capstone-nav-card">
+        </button>
+        <button className="capstone-nav-card" onClick={() => navigateTo(2)}>
           <strong>How it was built</strong>
           <p>Architecture decisions, data model, RLS enforcement, and what the E2E test suite caught.</p>
           <span className="capstone-nav-label">Developer's Perspective →</span>
-        </div>
-        <div className="capstone-nav-card">
+        </button>
+        <button className="capstone-nav-card" onClick={() => navigateTo(3)}>
           <strong>What I learned</strong>
           <p>Working solo under a capstone timeline, what broke in production, and what I'd do differently.</p>
           <span className="capstone-nav-label">My Perspective →</span>
-        </div>
+        </button>
+        <button className="capstone-nav-card" onClick={() => navigateTo(4)}>
+          <strong>Sources</strong>
+          <p>The references that shaped the architecture, testing strategy, and governance design decisions.</p>
+          <span className="capstone-nav-label">Annotated Bibliography →</span>
+        </button>
       </div>
     </div>
   );
@@ -85,6 +108,22 @@ function CapstoneOverview() {
 function UsersPerspective() {
   return (
     <div className="capstone-prose">
+      <p>
+        Claude Connector Tracker serves three distinct roles — <strong>submitters</strong> who request
+        new integrations, <strong>gate reviewers</strong> who evaluate each request at their assigned
+        approval stage, and <strong>admins</strong> who oversee the full workflow. What you see and
+        can do in the tool depends on which role you hold.
+      </p>
+
+      <h3>What You Get</h3>
+      <ul>
+        <li>Live gate status for every connector — no more emailing to find out where a request stands</li>
+        <li>A permanent, queryable audit trail for every decision: who acted, when, and why</li>
+        <li>Duplicate detection so you never accidentally re-submit a connector that's already under review</li>
+        <li>Role-scoped views that surface exactly the actions your role can take — nothing more, nothing less</li>
+        <li>CSV export for compliance reporting, available to admins at any time</li>
+      </ul>
+
       <h3>Submitting a Connector Request</h3>
       <p>
         As a product manager who needs to integrate a new AI-powered analytics service into your
@@ -99,7 +138,10 @@ function UsersPerspective() {
       </p>
 
       <div className="capstone-screenshot">
-        <img src={submitImg} alt="Request a Connector modal with connector name and business justification fields" />
+        <img
+          src={submitImg}
+          alt="Request a Connector modal dialog with fields for connector name and business justification, plus a Submit button"
+        />
         <p className="screenshot-caption">The connector request form — name and business justification are required before submission</p>
       </div>
 
@@ -144,10 +186,41 @@ function UsersPerspective() {
 
 // ─── Tab 3: Developer's Perspective ─────────────────────────────────────────
 
+const DEV_TOC = [
+  { id: 'architecture', label: 'Architecture: Why the Database Enforces Authorization' },
+  { id: 'data-model', label: 'Data Model' },
+  { id: 'admin-view', label: 'Admin View: Monitoring Gate Health' },
+  { id: 'gate-tracking-table', label: 'Gate Tracking Table' },
+  { id: 'audit-display-bug', label: 'Fixing a Null-Actor Crash in the Audit Display' },
+  { id: 'e2e-testing', label: 'End-to-End Testing with Playwright' },
+  { id: 'conclusion', label: 'Conclusion and Next Steps' },
+];
+
 function DevelopersPerspective() {
+  const handleTocClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    const el = document.getElementById(id);
+    if (el) {
+      const offset = 130; // sticky nav (64px) + sub-tab bar (~66px)
+      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  };
+
   return (
     <div className="capstone-prose">
-      <h3>Architecture: Why the Database Enforces Authorization</h3>
+      <nav className="capstone-toc" aria-label="Page contents">
+        <strong className="toc-title">Contents</strong>
+        <ol className="toc-list">
+          {DEV_TOC.map(({ id, label }) => (
+            <li key={id}>
+              <a href={`#${id}`} onClick={(e) => handleTocClick(e, id)}>{label}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <h3 id="architecture">Architecture: Why the Database Enforces Authorization</h3>
       <p>
         The application is built on Supabase with PostgreSQL as the backing store. The key
         architectural decision was to push role-based access control (RBAC) enforcement into the
@@ -163,7 +236,7 @@ function DevelopersPerspective() {
         state and approve a gate that isn't theirs. With RLS, that attempt never reaches the data.
       </p>
 
-      <h3>Data Model</h3>
+      <h3 id="data-model">Data Model</h3>
       <p>
         The core schema centers on three tables. <code>connectors</code> holds the submission record
         — name, description, submitter, and overall status. <code>gate_reviews</code> has one row per
@@ -186,6 +259,33 @@ function DevelopersPerspective() {
       </p>
 
       <div className="capstone-artifact">
+        <div className="artifact-label">Figure 0 — schema evolution: early draft vs. final design</div>
+        <pre className="capstone-code">{`-- Early draft: single "approvals" table, all gates flattened
+CREATE TABLE approvals (
+  id          uuid PRIMARY KEY,
+  connector   text,
+  status      text,   -- single field: 'pending' | 'approved' | 'rejected'
+  reviewer    uuid,
+  updated_at  timestamptz
+);
+-- Problem: one row per connector lost per-gate history;
+-- rejecting gate 2 overwrote gate 1's approval.
+
+-- Final design: separate gate_reviews + append-only audit_events
+CREATE TABLE gate_reviews (
+  id           uuid PRIMARY KEY,
+  connector_id uuid REFERENCES connectors(id),
+  gate         int  NOT NULL CHECK (gate BETWEEN 1 AND 3),
+  status       text NOT NULL DEFAULT 'pending',
+  reviewer_id  uuid REFERENCES auth.users(id),
+  comment      text,
+  acted_at     timestamptz
+);
+-- Each gate has its own row; sequential constraint enforced in DB.
+-- audit_events captures every transition separately (see Figure 1).`}</pre>
+      </div>
+
+      <div className="capstone-artifact">
         <div className="artifact-label">Figure 1 — audit_events schema</div>
         <pre className="capstone-code">{`CREATE TABLE audit_events (
   id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -199,9 +299,9 @@ function DevelopersPerspective() {
 );`}</pre>
       </div>
 
-      <h3>Admin View: Monitoring Gate Health</h3>
+      <h3 id="admin-view">Admin View: Monitoring Gate Health</h3>
       <p>
-        The Approvals & Audits dashboard gives admins a real-time view of workflow health. The
+        The Approvals &amp; Audits dashboard gives admins a real-time view of workflow health. The
         Overview tab surfaces workflow metrics (total connectors, pending triage, approved) and a
         "Needs Attention" panel that groups connectors by failure mode: awaiting triage, missing
         gate assignment, missing evidence, security pending, and legal pending. Admins can filter
@@ -209,11 +309,14 @@ function DevelopersPerspective() {
       </p>
 
       <div className="capstone-screenshot">
-        <img src={adminImg} alt="Approvals & Audits admin dashboard showing workflow metrics, top voted connectors, and needs-attention breakdown" />
+        <img
+          src={adminImg}
+          alt="Approvals and Audits admin dashboard showing workflow metrics panel with totals for connectors, in-progress, approved, awaiting review, and rejected; a top voted connectors list; and a needs-attention breakdown by category"
+        />
         <p className="screenshot-caption">Admin overview: workflow metrics and the Needs Attention panel surfacing connectors blocked at each gate</p>
       </div>
 
-      <h3>Gate Tracking Table</h3>
+      <h3 id="gate-tracking-table">Gate Tracking Table</h3>
       <p>
         The Connector Approvals table shows every connector alongside its status at each gate.
         Reviewers see only their assigned gate's action column; the other gates render as read-only
@@ -223,27 +326,30 @@ function DevelopersPerspective() {
       </p>
 
       <div className="capstone-screenshot">
-        <img src={gatesImg} alt="Connector approvals table showing connectors with Product/Engineering, Security+GIS, and Legal gate statuses" />
+        <img
+          src={gatesImg}
+          alt="Connector approvals table listing connectors by name with columns showing Product/Engineering, Security+GIS, and Legal gate statuses as colored status badges"
+        />
         <p className="screenshot-caption">The gate tracking table — each connector shows its current status at every approval gate</p>
       </div>
 
-      <h3>The fix(audit-display) Bug</h3>
+      <h3 id="audit-display-bug">Fixing a Null-Actor Crash in the Audit Display</h3>
       <p>
-        A bug surfaced during E2E testing: the audit history view crashed when an event's
+        A bug surfaced during E2E testing: the audit history view crashed when an event's{' '}
         <code>actor_id</code> was null (system-generated events) or when the referenced connector
         had been archived and its row no longer appeared in the default query scope.
       </p>
       <p>
         The fix had two parts. First, the audit query was rewritten to join the connectors table
         including archived rows, so the connector name resolves even after archiving. Second,
-        null-safe rendering was added in the display component:
+        null-safe rendering was added in the display component:{' '}
         <code>actor?.display_name ?? 'System'</code> and <code>connector?.name ?? '[archived]'</code>.
         The fix moved data-resolution responsibility to the query layer rather than patching the
         display component with conditional logic — a cleaner separation of concerns.
       </p>
 
       <div className="capstone-artifact">
-        <div className="artifact-label">Figure 2 — fix(audit-display): null-safe audit query</div>
+        <div className="artifact-label">Figure 2 — null-safe audit query: before and after</div>
         <pre className="capstone-code">{`-- Before: audit query joined only active connectors
 SELECT ae.*, u.display_name as actor_name
 FROM audit_events ae
@@ -260,7 +366,7 @@ LEFT JOIN connectors c ON ae.connector_id = c.id  -- archived rows now resolved
 WHERE ae.connector_id = $1;`}</pre>
       </div>
 
-      <h3>End-to-End Testing with Playwright</h3>
+      <h3 id="e2e-testing">End-to-End Testing with Playwright</h3>
       <p>
         The Playwright suite covers three flows: the happy path (a request moving through all four
         gate approvals), the rejection flow (a gate rejection with comment verification and audit
@@ -279,6 +385,30 @@ WHERE ae.connector_id = $1;`}</pre>
         the project — the null actor crash and the archived connector name failure — both of which
         were integration-layer failures invisible to component-level unit tests. The E2E layer is
         where system-boundary bugs actually live.
+      </p>
+
+      <h3 id="conclusion">Conclusion and Next Steps</h3>
+      <p>
+        Building Claude Connector Tracker end-to-end solidified a few technical convictions I carry
+        forward: authorization belongs in the database, not the application layer; audit trails are
+        most trustworthy when they are append-only and schema-enforced; and E2E tests are the only
+        layer that catches integration-boundary failures. These are not abstract principles — they
+        are lessons from bugs I actually shipped and had to fix.
+      </p>
+      <p>
+        If I were to extend this project, the first addition would be a notifications layer: email
+        or Slack alerts when a connector enters a gate that requires the reviewer's attention. Right
+        now, reviewers have to check the dashboard manually. Second, I would add a time-to-decision
+        metric per gate so admins can identify where the workflow stalls. Third, the current RLS
+        policies use static role strings stored in JWT claims; a more sophisticated implementation
+        would use a roles table with per-connector assignments, enabling finer-grained delegation
+        without issuing new tokens.
+      </p>
+      <p>
+        The architecture as built is production-viable but deliberately scoped. The decisions that
+        would change first at scale — static roles, manual review polling, no SLA tracking — are
+        the natural next layer to build on top of a foundation that is already auditable and
+        access-controlled by design.
       </p>
     </div>
   );
@@ -403,7 +533,7 @@ function AnnotatedBibliography() {
         these references shaped the design decisions I actually made.
       </p>
 
-      <h3>Database Authorization: Supabase, PostgreSQL RLS</h3>
+      <h3>Database Authorization: Supabase and PostgreSQL RLS</h3>
       <p className="bib-cluster">
         The decision to enforce RBAC at the database layer rather than in application middleware
         came directly from working through the Supabase RLS documentation alongside the PostgreSQL
@@ -424,23 +554,6 @@ function AnnotatedBibliography() {
         <p className="bib-ref">Supabase. (2024). <em>Database functions.</em> Supabase Documentation. https://supabase.com/docs/guides/database/functions</p>
       </div>
 
-      <h3>Frontend: React and TypeScript</h3>
-      <p className="bib-cluster">
-        The React documentation was the primary reference for hooks and state management patterns
-        throughout the frontend — particularly for lifting state to control gate action visibility
-        based on the authenticated user's role. The TypeScript handbook was essential for the
-        fix(audit-display) patch: understanding how TypeScript models nullable types from a
-        PostgreSQL nullable column (via Supabase's generated types) clarified why
-        <code>actor?.display_name ?? 'System'</code> was the right null-safe pattern rather than
-        a conditional block.
-      </p>
-      <div className="bib-entry">
-        <p className="bib-ref">Meta Open Source. (2024). <em>React documentation.</em> https://react.dev</p>
-      </div>
-      <div className="bib-entry">
-        <p className="bib-ref">Microsoft. (2024). <em>TypeScript handbook.</em> https://www.typescriptlang.org/docs/handbook</p>
-      </div>
-
       <h3>End-to-End Testing: Playwright</h3>
       <p className="bib-cluster">
         Two Playwright references shaped the test suite's structure in complementary ways. The
@@ -456,6 +569,41 @@ function AnnotatedBibliography() {
       </div>
       <div className="bib-entry">
         <p className="bib-ref">Playwright. (2024). <em>Best practices.</em> Playwright Documentation. https://playwright.dev/docs/best-practices</p>
+      </div>
+
+      <h3>Engineering Methodology: Continuous Delivery and Refactoring</h3>
+      <p className="bib-cluster">
+        Fowler's <em>Refactoring</em> influenced the approach to the audit-display bug fix:
+        rather than adding conditional logic to the display component, the fix moved data-resolution
+        to the query layer — an application of making implicit things explicit. Humble and Farley's
+        testing pyramid from <em>Continuous Delivery</em> provided the framework for understanding,
+        after the fact, why the two critical bugs were invisible to the unit test suite: they were
+        integration-layer failures that only the E2E layer could reach. Both books argued for
+        positions I arrived at empirically during this project, which made reading them retroactively
+        a useful way to put language to what I had experienced.
+      </p>
+      <div className="bib-entry">
+        <p className="bib-ref">Fowler, M. (2018). <em>Refactoring: Improving the design of existing code</em> (2nd ed.). Addison-Wesley Professional.</p>
+      </div>
+      <div className="bib-entry">
+        <p className="bib-ref">Humble, J., &amp; Farley, D. (2010). <em>Continuous delivery: Reliable software releases through build, test, and deployment automation.</em> Addison-Wesley Professional.</p>
+      </div>
+
+      <h3>Frontend: React and TypeScript</h3>
+      <p className="bib-cluster">
+        The React documentation was the primary reference for hooks and state management patterns
+        throughout the frontend — particularly for lifting state to control gate action visibility
+        based on the authenticated user's role. The TypeScript handbook was essential for the
+        audit-display patch: understanding how TypeScript models nullable types from a
+        PostgreSQL nullable column (via Supabase's generated types) clarified why{' '}
+        <code>actor?.display_name ?? 'System'</code> was the right null-safe pattern rather than
+        a conditional block.
+      </p>
+      <div className="bib-entry">
+        <p className="bib-ref">Meta Open Source. (2024). <em>React documentation.</em> https://react.dev</p>
+      </div>
+      <div className="bib-entry">
+        <p className="bib-ref">Microsoft. (2024). <em>TypeScript handbook.</em> https://www.typescriptlang.org/docs/handbook</p>
       </div>
 
       <h3>Governance Frameworks: RBAC, ABAC, and AI Principles</h3>
@@ -475,24 +623,6 @@ function AnnotatedBibliography() {
       <div className="bib-entry">
         <p className="bib-ref">OECD. (2024). <em>OECD AI principles.</em> OECD.AI. https://oecd.ai/en/ai-principles</p>
       </div>
-
-      <h3>Engineering Methodology</h3>
-      <p className="bib-cluster">
-        Fowler's <em>Refactoring</em> influenced the approach to the fix(audit-display) patch:
-        rather than adding conditional logic to the display component, the fix moved data-resolution
-        to the query layer — an application of making implicit things explicit. Humble and Farley's
-        testing pyramid from <em>Continuous Delivery</em> provided the framework for understanding,
-        after the fact, why the two critical bugs were invisible to the unit test suite: they were
-        integration-layer failures that only the E2E layer could reach. Both books argued for
-        positions I arrived at empirically during this project, which made reading them retroactively
-        a useful way to put language to what I had experienced.
-      </p>
-      <div className="bib-entry">
-        <p className="bib-ref">Fowler, M. (2018). <em>Refactoring: Improving the design of existing code</em> (2nd ed.). Addison-Wesley Professional.</p>
-      </div>
-      <div className="bib-entry">
-        <p className="bib-ref">Humble, J., & Farley, D. (2010). <em>Continuous delivery: Reliable software releases through build, test, and deployment automation.</em> Addison-Wesley Professional.</p>
-      </div>
     </div>
   );
 }
@@ -501,17 +631,41 @@ function AnnotatedBibliography() {
 
 export default function Capstone() {
   const [tab, setTab] = useState(0);
-  const tabsRef = useRef<HTMLDivElement>(null);
+
+  // Sync tab state with URL hash on mount
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash && HASH_TO_TAB[hash] !== undefined) {
+      setTab(HASH_TO_TAB[hash]);
+    }
+  }, []);
+
+  // Handle browser back/forward
+  useEffect(() => {
+    const onPop = () => {
+      const hash = window.location.hash;
+      if (hash && HASH_TO_TAB[hash] !== undefined) {
+        setTab(HASH_TO_TAB[hash]);
+      }
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  const handleTabChange = (_: React.SyntheticEvent, v: number) => {
+    setTab(v);
+    window.history.pushState(null, '', TAB_HASHES[v]);
+  };
 
   return (
     <div id="capstone">
       <div className="items-container">
         <h1>Capstone Project</h1>
-        <div className="capstone-tabs-sticky" ref={tabsRef}>
+        <div className="capstone-tabs-sticky">
           <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
             <Tabs
               value={tab}
-              onChange={(_, v) => setTab(v)}
+              onChange={handleTabChange}
               variant="scrollable"
               scrollButtons="auto"
               TabIndicatorProps={{ style: { backgroundColor: '#5000ca' } }}
@@ -536,7 +690,7 @@ export default function Capstone() {
           </Box>
         </div>
 
-        <TabPanel value={tab} index={0}><CapstoneOverview /></TabPanel>
+        <TabPanel value={tab} index={0}><CapstoneOverview navigateTo={(n) => { setTab(n); window.history.pushState(null, '', TAB_HASHES[n]); }} /></TabPanel>
         <TabPanel value={tab} index={1}><UsersPerspective /></TabPanel>
         <TabPanel value={tab} index={2}><DevelopersPerspective /></TabPanel>
         <TabPanel value={tab} index={3}><MyPerspective /></TabPanel>
