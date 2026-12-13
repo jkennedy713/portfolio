@@ -286,7 +286,7 @@ router.post('/gate-action', authenticate, async (req, res) => {
       <h3 id="dp-tech-stack">Technology Stack</h3>
       <ul>
         <li><strong>Backend / Database:</strong> Supabase (PostgreSQL) with row-level security enforcing RBAC at the database layer</li>
-        <li><strong>Frontend:</strong> React with TypeScript, deployed to StudioShare (us-west-2)</li>
+        <li><strong>Frontend:</strong> React with TypeScript, deployed to GitHub Pages</li>
         <li><strong>End-to-End Testing:</strong> Playwright (happy-path, gate rejection, and audit log verification flows)</li>
         <li><strong>Authentication:</strong> Supabase Auth with JWT-based role assignment</li>
       </ul>
@@ -504,7 +504,7 @@ WHERE ae.connector_id = $1;
       </div>
 
       <p>
-        This bug is also the clearest example of a lesson that runs through the whole project:
+        Both bugs point to the same lesson running through the whole project:
         I designed the audit log as a record of events, not as a query I would have to run six months
         later when some of that data had changed state. The null actor and the archived connector were
         both cases I had not modeled before writing the schema. Writing the queries first would have
