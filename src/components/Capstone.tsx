@@ -408,7 +408,7 @@ CREATE TABLE gate_reviews (
 
       <h3 id="dp-gate-refactor">Gate Transition Refactor: Cleaning Up Dead Paths</h3>
       <p>
-        An earlier fix for a gate transition atomicity bug left behind dead conditional branches in
+        A Week 7 fix for a gate transition atomicity bug left behind dead conditional branches in
         the transition logic. The original bug caused gate status updates and audit event writes to
         sometimes land in inconsistent states under concurrent requests; the fix wrapped both
         operations in a database transaction. Once that fix was verified stable through the full E2E
@@ -418,7 +418,7 @@ CREATE TABLE gate_reviews (
       </p>
 
       <div className="capstone-artifact">
-        <div className="artifact-label">Figure 4 — gate transition refactor: dead paths removed after atomicity fix</div>
+        <div className="artifact-label">Figure 4 — gate transition refactor: dead paths removed after Week 7 atomicity fix</div>
         <pre className="capstone-code">{`// Before: non-atomic update with conditional fallback paths left over
 async function transitionGate(connectorId, gate, action, actorId, comment) {
   const review = await db.gateReviews.findOne({ connectorId, gate });
