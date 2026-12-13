@@ -40,42 +40,10 @@ function CapstoneOverview({ navigateTo }: { navigateTo: (n: number) => void }) {
     <div className="capstone-prose">
       <h3>AI Governance Tracker</h3>
       <p>
-        AI Governance Tracker is a full-stack governance tool built for enterprise teams that need
-        a structured, auditable process for evaluating AI connector integrations before they reach
-        production. The core problem it solves: without a defined process, connector requests get
-        managed in email chains and spreadsheets, with no accountability trail and no consistent gate
-        for security or compliance review.
+        AI Governance Tracker is a full-stack governance tool that replaces ad-hoc email-and-spreadsheet
+        connector approval processes with a structured four-gate workflow, role-based access enforced at
+        the database layer, and an append-only audit log that compliance teams can query at any time.
       </p>
-      <p>
-        The tool replaces that ad-hoc process with a four-gate approval workflow (Product/Engineering,
-        Security+GIS, and Legal), backed by role-based access control and an append-only audit log.
-        Every decision is recorded automatically and is queryable by compliance teams at any time.
-      </p>
-
-      <div className="capstone-screenshot">
-        <img
-          src={dashboardImg}
-          alt="AI Governance Tracker main dashboard showing connector status counts (69 total, 12 in progress, 15 approved, 17 awaiting review, 0 rejected) and a most-requested integrations list including Service Now, Power BI, GitLab, RunScope, and MicroStrategy"
-        />
-        <p className="screenshot-caption">Dashboard showing live connector status counts and the most-requested integrations</p>
-      </div>
-
-      <h3>Technology Stack</h3>
-      <ul>
-        <li><strong>Backend / Database:</strong> Supabase (PostgreSQL) with row-level security enforcing RBAC at the database layer</li>
-        <li><strong>Frontend:</strong> React with TypeScript, deployed to StudioShare (us-west-2)</li>
-        <li><strong>End-to-End Testing:</strong> Playwright (happy-path, gate rejection, and audit log verification flows)</li>
-        <li><strong>Authentication:</strong> Supabase Auth with JWT-based role assignment</li>
-      </ul>
-
-      <h3>Key Features</h3>
-      <ul>
-        <li>Connector request form with real-time duplicate detection against active and archived records</li>
-        <li>Four-gate sequential approval with role-restricted gate actions enforced by the database</li>
-        <li>Full audit history: every status change, approval, rejection, actor, and timestamp recorded</li>
-        <li>Admin dashboard for monitoring all active submissions, attention flags, and gate health</li>
-        <li>Export to CSV for audit reporting</li>
-      </ul>
 
       <div className="capstone-nav-cards">
         <button className="capstone-nav-card" onClick={() => navigateTo(1)}>
@@ -114,6 +82,7 @@ function UsersPerspective() {
         <ol className="toc-list">
           <li><a href="#up-role-based-views">Who This Is For</a></li>
           <li><a href="#up-what-you-get">What You Get</a></li>
+          <li><a href="#up-key-features">Key Features</a></li>
           <li><a href="#up-submitting">Submitting a Connector Request</a></li>
           <li><a href="#up-tracking">Tracking Progress Through the Gates</a></li>
           <li><a href="#up-audit-trail">The Audit Trail</a></li>
@@ -158,6 +127,15 @@ function UsersPerspective() {
         <li>Duplicate detection so you never accidentally re-submit a connector that is already under review</li>
         <li>Role-scoped views that surface exactly the actions your role can take, nothing more and nothing less</li>
         <li>CSV export for compliance reporting, available to admins at any time</li>
+      </ul>
+
+      <h3 id="up-key-features">Key Features</h3>
+      <ul>
+        <li>Connector request form with real-time duplicate detection against active and archived records</li>
+        <li>Four-gate sequential approval with role-restricted gate actions enforced by the database</li>
+        <li>Full audit history: every status change, approval, rejection, actor, and timestamp recorded</li>
+        <li>Admin dashboard for monitoring all active submissions, attention flags, and gate health</li>
+        <li>Export to CSV for audit reporting</li>
       </ul>
 
       <h3 id="up-submitting">Submitting a Connector Request</h3>
@@ -215,9 +193,11 @@ function UsersPerspective() {
 
 const DEV_TOC = [
   { id: 'dp-architecture', label: 'Architecture: Why the Database Enforces Authorization' },
+  { id: 'dp-tech-stack', label: 'Technology Stack' },
   { id: 'dp-data-model', label: 'Data Model: Designing for the Queries Users Will Actually Run' },
   { id: 'dp-admin-view', label: 'Admin View: Monitoring Gate Health' },
   { id: 'dp-gate-tracking-table', label: 'Gate Tracking Table: Role-Restricted Actions' },
+  { id: 'dp-gate-refactor', label: 'Gate Transition Refactor: Cleaning Up Dead Paths' },
   { id: 'dp-audit-display-bug', label: 'Fixing a Null-Actor Crash in the Audit Display' },
   { id: 'dp-e2e-testing', label: 'End-to-End Testing with Playwright' },
   { id: 'dp-conclusion', label: 'Conclusion and Next Steps' },
@@ -271,6 +251,53 @@ function DevelopersPerspective() {
         in the app layer, the honest answer was "we tried to prevent it." With RLS, the answer is
         "the database prevented it and here is the audit event." That difference matters.
       </p>
+      <p>
+        Even after RLS was in place, a review pass revealed a gap: two internal API endpoints were
+        reachable with any valid JWT regardless of role. Route-level enforcement was correct, but the
+        service-layer middleware handling those routes had not been updated to validate role claims.
+        A reviewer with a legitimate session token could reach those endpoints directly, bypassing
+        the UI-level gate checks entirely. The fix added role-claim validation in the service layer
+        so that authorization was verified at both the route and the handler, not just one of them.
+      </p>
+
+      <div className="capstone-artifact">
+        <div className="artifact-label">Figure 1 — RBAC enforcement gap: route-level check vs. service-layer fix</div>
+        <pre className="capstone-code">{`// Before: route middleware checked auth, but not role
+router.post('/gate-action', authenticate, async (req, res) => {
+  // No role check here — any authenticated user could reach this handler
+  const { connectorId, gate, action, comment } = req.body;
+  await gateService.recordAction(connectorId, gate, action, comment, req.user.id);
+  res.json({ ok: true });
+});
+
+// After: service layer validates that the acting user's role matches the gate
+router.post('/gate-action', authenticate, async (req, res) => {
+  const { connectorId, gate, action, comment } = req.body;
+  const userRole = req.user.app_metadata?.role;
+  const allowedGate = ROLE_GATE_MAP[userRole]; // e.g. 'security' -> gate 2
+  if (allowedGate !== gate) {
+    return res.status(403).json({ error: 'Role not authorized for this gate' });
+  }
+  await gateService.recordAction(connectorId, gate, action, comment, req.user.id);
+  res.json({ ok: true });
+});`}</pre>
+      </div>
+
+      <h3 id="dp-tech-stack">Technology Stack</h3>
+      <ul>
+        <li><strong>Backend / Database:</strong> Supabase (PostgreSQL) with row-level security enforcing RBAC at the database layer</li>
+        <li><strong>Frontend:</strong> React with TypeScript, deployed to StudioShare (us-west-2)</li>
+        <li><strong>End-to-End Testing:</strong> Playwright (happy-path, gate rejection, and audit log verification flows)</li>
+        <li><strong>Authentication:</strong> Supabase Auth with JWT-based role assignment</li>
+      </ul>
+
+      <div className="capstone-screenshot">
+        <img
+          src={dashboardImg}
+          alt="AI Governance Tracker main dashboard showing connector status counts (69 total, 12 in progress, 15 approved, 17 awaiting review, 0 rejected) and a most-requested integrations list including Service Now, Power BI, GitLab, RunScope, and MicroStrategy"
+        />
+        <p className="screenshot-caption">Dashboard showing live connector status counts and the most-requested integrations</p>
+      </div>
 
       <h3 id="dp-data-model">Data Model: Designing for the Queries Users Will Actually Run</h3>
       <p>
@@ -303,7 +330,7 @@ function DevelopersPerspective() {
       </p>
 
       <div className="capstone-artifact">
-        <div className="artifact-label">Figure 0 — schema evolution: early draft vs. final design</div>
+        <div className="artifact-label">Figure 2 — schema evolution: early draft vs. final design</div>
         <pre className="capstone-code">{`-- Early draft: single "approvals" table, all gates flattened
 CREATE TABLE approvals (
   id          uuid PRIMARY KEY,
@@ -326,11 +353,11 @@ CREATE TABLE gate_reviews (
   acted_at     timestamptz
 );
 -- Each gate has its own row; sequential constraint enforced in DB.
--- audit_events captures every transition separately (see Figure 1).`}</pre>
+-- audit_events captures every transition separately (see Figure 3).`}</pre>
       </div>
 
       <div className="capstone-artifact">
-        <div className="artifact-label">Figure 1 — audit_events schema: append-only event record with nullable actor</div>
+        <div className="artifact-label">Figure 3 — audit_events schema: append-only event record with nullable actor</div>
         <pre className="capstone-code">{`CREATE TABLE audit_events (
   id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   connector_id uuid REFERENCES connectors(id) ON DELETE CASCADE,
@@ -379,6 +406,46 @@ CREATE TABLE gate_reviews (
         <p className="screenshot-caption">The gate tracking table: each connector shows its current status at every approval gate</p>
       </div>
 
+      <h3 id="dp-gate-refactor">Gate Transition Refactor: Cleaning Up Dead Paths</h3>
+      <p>
+        An earlier fix for a gate transition atomicity bug left behind dead conditional branches in
+        the transition logic. The original bug caused gate status updates and audit event writes to
+        sometimes land in inconsistent states under concurrent requests; the fix wrapped both
+        operations in a database transaction. Once that fix was verified stable through the full E2E
+        suite, a cleanup pass removed the now-unreachable conditional paths that the old non-atomic
+        approach had required. The refactor did not change behavior; it made the surviving logic
+        easier to read and removed false branches that could have confused future maintainers.
+      </p>
+
+      <div className="capstone-artifact">
+        <div className="artifact-label">Figure 4 — gate transition refactor: dead paths removed after atomicity fix</div>
+        <pre className="capstone-code">{`// Before: non-atomic update with conditional fallback paths left over
+async function transitionGate(connectorId, gate, action, actorId, comment) {
+  const review = await db.gateReviews.findOne({ connectorId, gate });
+  if (!review) return { error: 'gate_not_found' };
+
+  // Stale fallback: manual status reconciliation left from pre-transaction era
+  if (review.status === 'pending' || review.status === undefined) {
+    await db.gateReviews.update({ connectorId, gate }, { status: action, comment });
+    if (action === 'approved') {
+      await db.auditEvents.insert({ connectorId, actorId, action, newStatus: 'approved' });
+    } else {
+      // Dead branch: this path was never reached after the transaction fix
+      await db.auditEvents.insert({ connectorId, actorId, action, newStatus: 'rejected' });
+    }
+  }
+}
+
+// After: single transaction; dead branches removed
+async function transitionGate(connectorId, gate, action, actorId, comment) {
+  await db.transaction(async (trx) => {
+    await trx.gateReviews.update({ connectorId, gate }, { status: action, comment, acted_at: new Date() });
+    await trx.auditEvents.insert({ connectorId, actorId, action,
+      prev_status: 'pending', new_status: action, comment });
+  });
+}`}</pre>
+      </div>
+
       <h3 id="dp-audit-display-bug">Fixing a Null-Actor Crash in the Audit Display</h3>
       <p>
         A bug surfaced during E2E testing: the audit history view crashed when an event's{' '}
@@ -386,13 +453,56 @@ CREATE TABLE gate_reviews (
         had been archived and its row no longer appeared in the default query scope.
       </p>
       <p>
-        The fix had two parts. First, the audit query was rewritten to join the connectors table
-        including archived rows, so the connector name resolves even after archiving. Second,
-        null-safe rendering was added in the display component:{' '}
-        <code>actor?.display_name ?? 'System'</code> and <code>connector?.name ?? '[archived]'</code>.
-        The fix moved data-resolution responsibility to the query layer rather than patching the
-        display component with conditional logic, a cleaner separation of concerns.
+        The null-actor fix added null-safe rendering in the display component:{' '}
+        <code>actor?.display_name ?? 'System'</code>. This moved the responsibility for handling
+        missing actors to the presentation layer in a controlled way, rather than letting the
+        component assume a non-null actor on every row.
       </p>
+
+      <div className="capstone-artifact">
+        <div className="artifact-label">Figure 5 — null-safe audit query: before and after the null-actor fix</div>
+        <pre className="capstone-code">{`-- Before: query assumed actor_id was always present
+SELECT ae.*, u.display_name as actor_name
+FROM audit_events ae
+JOIN auth.users u ON ae.actor_id = u.id  -- crashed when actor_id was null
+WHERE ae.connector_id = $1;
+
+-- After: LEFT JOIN handles null actor_id; display falls back to 'System'
+SELECT ae.*, u.display_name as actor_name
+FROM audit_events ae
+LEFT JOIN auth.users u ON ae.actor_id = u.id
+WHERE ae.connector_id = $1;
+-- UI: actor?.display_name ?? 'System'`}</pre>
+      </div>
+
+      <p>
+        The archived connector issue required a separate fix. When a connector was decommissioned,
+        its row remained in the database but fell outside the default join scope, causing the audit
+        display to crash on connector name resolution. Rather than patching the display component,
+        the fix extended the audit query to include archived connectors explicitly, then fell back
+        in the UI: <code>connector?.name ?? '[archived]'</code>. This "query-and-merge" approach
+        kept data resolution in the query layer and left the display component simple. The fix was
+        validated through the full happy-path, rejection, and audit-log E2E flows before being
+        confirmed stable.
+      </p>
+
+      <div className="capstone-artifact">
+        <div className="artifact-label">Figure 6 — archived connector query: including decommissioned records in audit history</div>
+        <pre className="capstone-code">{`-- Before: audit query joined only active connectors; archived rows returned null name
+SELECT ae.*, c.name as connector_name
+FROM audit_events ae
+LEFT JOIN connectors c ON ae.connector_id = c.id
+  AND c.archived IS NOT TRUE   -- excluded archived rows; name resolved to null
+WHERE ae.connector_id = $1;
+
+-- After: include all connectors regardless of archive status
+SELECT ae.*, c.name as connector_name
+FROM audit_events ae
+LEFT JOIN connectors c ON ae.connector_id = c.id  -- no archive filter; all rows included
+WHERE ae.connector_id = $1;
+-- UI: connector?.name ?? '[archived]'`}</pre>
+      </div>
+
       <p>
         This bug is also the clearest example of a lesson that runs through the whole project:
         I designed the audit log as a record of events, not as a query I would have to run six months
@@ -400,24 +510,6 @@ CREATE TABLE gate_reviews (
         both cases I had not modeled before writing the schema. Writing the queries first would have
         surfaced both.
       </p>
-
-      <div className="capstone-artifact">
-        <div className="artifact-label">Figure 2 — null-safe audit query: before and after the archived-connector fix</div>
-        <pre className="capstone-code">{`-- Before: audit query joined only active connectors
-SELECT ae.*, u.display_name as actor_name
-FROM audit_events ae
-LEFT JOIN auth.users u ON ae.actor_id = u.id
-LEFT JOIN connectors c ON ae.connector_id = c.id  -- missed archived rows
-WHERE ae.connector_id = $1;
-
--- After: include archived connectors in the join
-SELECT ae.*, u.display_name as actor_name, c.name as connector_name
-FROM audit_events ae
-LEFT JOIN auth.users u ON ae.actor_id = u.id
-LEFT JOIN connectors c ON ae.connector_id = c.id  -- archived rows now resolved
-  AND c.archived = true OR c.archived = false       -- explicit: all statuses
-WHERE ae.connector_id = $1;`}</pre>
-      </div>
 
       <h3 id="dp-e2e-testing">End-to-End Testing with Playwright</h3>
       <p>
