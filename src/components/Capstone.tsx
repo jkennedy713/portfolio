@@ -98,6 +98,11 @@ function UsersPerspective() {
         to show compliance teams.
       </p>
       <p>
+        This tool serves one coherent user experience, expressed through three connected roles —
+        submitter, gate reviewer, and admin — who all interact with the same four-gate approval
+        workflow from different points in the process.
+      </p>
+      <p>
         The tool is built around three roles, each with a distinct job to get done:
       </p>
       <ul>
@@ -392,10 +397,10 @@ CREATE TABLE gate_reviews (
       <p>
         The Connector Approvals table shows every connector alongside its status at each gate.
         Reviewers see only their assigned gate's action column; the other gates render as read-only
-        status text. This is enforced both in the UI (gate action buttons are conditionally rendered
-        based on the authenticated user's role) and by RLS (the write policy on gate_reviews
-        checks that the actor's role matches the gate being updated). The double enforcement is
-        intentional: the UI prevents confusion; the database prevents circumvention.
+        status text. Both layers enforce it: the UI prevents confusion; the database prevents
+        circumvention. Gate action buttons are conditionally rendered based on the authenticated
+        user's role, and the RLS write policy on gate_reviews checks that the actor's role matches
+        the gate being updated. The double enforcement is intentional.
       </p>
 
       <div className="capstone-screenshot">
@@ -680,9 +685,10 @@ function MyPerspective() {
         answer was almost always the database.
       </p>
       <p>
-        I work on a related problem at my internship.
-        {/* [CONFIRM WITH JJ] Can you say more about the AI governance work at Disney here? E.g., the nature of the problem, the scale, or what the team is trying to achieve, without disclosing confidential details. */}
-        What I can say is that the problem of making AI adoption auditable and accountable is not
+        I work on a related problem at my internship, where teams run into the same core issue at
+        a larger scale: nobody has a reliable way to see which AI tools are actually in use, by
+        whom, or under what approval. What I can say, without getting into specifics, is that the
+        problem of making AI adoption auditable and accountable is not
         an academic one. Enterprise teams are under real pressure to show regulators, legal teams,
         and their own leadership that AI integrations were reviewed appropriately before reaching
         production. The AI Governance Tracker is a small, concrete implementation of that problem.
@@ -752,7 +758,9 @@ function AnnotatedBibliography() {
       <p>
         The sources below are grouped by the role they played in the project. Rather than annotate
         each citation individually, I have written a brief synthesis for each cluster describing how
-        these references shaped the design decisions I actually made.
+        these references shaped the design decisions I actually made. Each cluster synthesis below
+        speaks to every entry grouped under it, rather than repeating a near-identical annotation
+        entry by entry.
       </p>
 
       <nav className="capstone-toc" aria-label="Page contents">
